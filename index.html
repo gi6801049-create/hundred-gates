@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101c">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>افسانه صد دروازه</title>
+<style>
+:root{
+  --bg:#050b14;--panel:#0d1c31;--panel2:#142842;
+  --line:rgba(156,181,214,.17);--text:#f4f7fb;--muted:#9eafc6;
+  --gold:#f4c85a;--purple:#9d75ff;--purple2:#5e39c9;
+  --teal:#43d9c3;--red:#ff6877;--green:#6ce6a6;
+  --shadow:0 20px 55px rgba(0,0,0,.34);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{
+  min-height:100vh;margin:0;color:var(--text);font-family:Tahoma,Arial,sans-serif;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 5%,rgba(93,57,201,.25),transparent 28rem),
+    radial-gradient(circle at 90% 85%,rgba(21,151,142,.13),transparent 30rem),
+    linear-gradient(145deg,#050a12,#081322 50%,#050b14);
+}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5)}
+#app{min-height:100vh}
+.strip{
+  padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));
+  color:#dce7f7;font-size:11px;line-height:1.8;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(4,10,18,.8);
+}
+.strip b{color:var(--gold)}
+.auth{
+  width:min(1100px,calc(100% - 24px));min-height:calc(100vh - 42px);
+  margin:0 auto;padding:28px 0;display:grid;grid-template-columns:1.02fr .98fr;
+  gap:22px;align-items:center;
+}
+.hero,.auth-panel{
+  min-height:560px;overflow:hidden;border:1px solid var(--line);
+  border-radius:28px;box-shadow:var(--shadow);
+}
+.hero{
+  position:relative;padding:44px;display:flex;flex-direction:column;
+  justify-content:space-between;
+  background:
+    linear-gradient(135deg,rgba(8,19,34,.86),rgba(10,20,38,.5)),
+    radial-gradient(circle at 75% 25%,rgba(157,117,255,.26),transparent 18rem);
+}
+.hero:after{
+  content:"";position:absolute;left:-70px;bottom:-130px;width:360px;height:360px;
+  border:48px solid rgba(157,117,255,.08);border-radius:50%;
+}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+.mark{
+  width:52px;height:52px;display:grid;place-items:center;color:var(--gold);
+  font-size:25px;border:1px solid rgba(244,200,90,.35);border-radius:16px;
+  background:linear-gradient(145deg,rgba(244,200,90,.14),rgba(157,117,255,.14));
+}
+.brand h1{margin:0;font-size:19px}
+.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.hero-copy{position:relative;z-index:1;padding:36px 0;max-width:540px}
+.eyebrow{
+  display:inline-block;padding:7px 12px;color:#dfd4ff;font-size:12px;
+  border:1px solid rgba(157,117,255,.32);border-radius:999px;
+  background:rgba(157,117,255,.1);
+}
+.hero-copy h2{
+  margin:18px 0 12px;font-size:clamp(30px,4.4vw,54px);
+  line-height:1.16;letter-spacing:-1.5px;
+}
+.hero-copy h2 span{color:var(--gold)}
+.hero-copy p{margin:0;color:#b8c5d8;font-size:14px;line-height:2}
+.facts{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.fact{
+  padding:13px;border:1px solid var(--line);border-radius:15px;
+  background:rgba(255,255,255,.035);
+}
+.fact b{display:block;color:var(--gold);font-size:15px}
+.fact span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.auth-panel{
+  padding:30px;overflow-y:auto;
+  background:linear-gradient(160deg,rgba(14,29,50,.96),rgba(7,16,29,.96));
+}
+.auth-panel h2{margin:0 0 8px;font-size:23px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.8}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:18px;
+  border:1px solid var(--line);border-radius:15px;background:rgba(0,0,0,.2);
+}
+.tab{
+  min-height:42px;color:var(--muted);border:0;border-radius:11px;background:transparent;
+}
+.tab.active{color:#fff;background:linear-gradient(135deg,var(--purple2),#7c52e7)}
+.field{margin-bottom:13px}
+.field label{display:block;margin-bottom:7px;color:#cbd6e5;font-size:12px}
+.input-wrap{position:relative}
+.input-wrap input,.input-wrap select{
+  width:100%;min-height:49px;padding:0 42px 0 13px;color:var(--text);
+  outline:none;border:1px solid var(--line);border-radius:13px;
+  background:rgba(2,9,17,.5);
+}
+.input-wrap input{direction:ltr;text-align:left}
+.input-wrap input:focus,.input-wrap select:focus{
+  border-color:rgba(157,117,255,.7);box-shadow:0 0 0 4px rgba(157,117,255,.1);
+}
+.input-icon{
+  position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);
+}
+.primary-btn,.owner-btn{
+  width:100%;min-height:50px;border:0;border-radius:13px;transition:.15s;
+}
+.primary-btn{margin-top:4px;color:#fff;background:linear-gradient(135deg,#7850e6,#5130bb)}
+.owner-btn{color:#241b07;background:linear-gradient(135deg,#f7d470,#c9912a)}
+.primary-btn:hover,.owner-btn:hover{filter:brightness(1.08)}
+.primary-btn:active,.owner-btn:active{transform:translateY(1px)}
+.owner-card{
+  margin-top:20px;padding:19px;border:1px solid rgba(244,200,90,.28);
+  border-radius:17px;
+  background:
+    radial-gradient(circle at 85% 0%,rgba(244,200,90,.12),transparent 14rem),
+    rgba(244,200,90,.05);
+}
+.owner-card h3{margin:0 0 6px;color:var(--gold);font-size:15px}
+.owner-card p{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.8}
+.owner-card .field{margin-bottom:10px}
+.reset-link{
+  display:block;width:100%;margin-top:15px;color:#8192aa;font-size:11px;
+  text-align:center;border:0;background:none;
+}
+.shell{width:min(1160px,calc(100% - 24px));margin:0 auto;padding:14px 0 34px}
+.topbar{
+  position:sticky;top:8px;z-index:20;min-height:68px;padding:10px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:13px;
+  border:1px solid var(--line);border-radius:19px;background:rgba(7,16,29,.9);
+  box-shadow:0 14px 44px rgba(0,0,0,.26);backdrop-filter:blur(15px);
+}
+.top-brand{display:flex;align-items:center;gap:10px}
+.top-brand .mark{width:41px;height:41px;border-radius:12px;font-size:19px}
+.top-brand b{display:block;font-size:14px}
+.top-brand span{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.wallets{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.chip{
+  min-height:42px;padding:6px 11px;display:flex;align-items:center;gap:7px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);
+}
+.chip span{display:block;color:var(--muted);font-size:9px}
+.chip b{display:block;margin-top:3px;font-size:12px}
+.chip.gem b{color:#d8cbff}
+.layout{display:grid;grid-template-columns:205px 1fr;gap:17px;margin-top:16px}
+.sidebar{
+  position:sticky;top:94px;height:max-content;padding:11px;border:1px solid var(--line);
+  border-radius:19px;background:rgba(10,22,39,.78);box-shadow:var(--shadow);
+}
+.nav{
+  width:100%;min-height:45px;margin:3px 0;padding:0 12px;display:flex;
+  align-items:center;gap:10px;color:var(--muted);text-align:right;border:0;
+  border-radius:12px;background:none;flex:0 0 auto;
+}
+.nav:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav.active{
+  color:#fff;background:linear-gradient(135deg,rgba(120,80,230,.85),rgba(77,45,180,.85));
+}
+.nav i{width:23px;text-align:center;font-size:16px;font-style:normal}
+.side-note{
+  margin-top:11px;padding:11px;color:var(--muted);font-size:10px;line-height:1.8;
+  border:1px solid rgba(244,200,90,.15);border-radius:12px;
+  background:rgba(244,200,90,.045);
+}
+.side-note b{color:var(--gold)}
+.content{min-width:0}
+.page-head{
+  padding:8px 4px 15px;display:flex;align-items:flex-end;
+  justify-content:space-between;gap:13px;
+}
+.page-head h2{margin:0;font-size:23px}
+.page-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+.pill{
+  padding:8px 12px;color:var(--green);font-size:10px;white-space:nowrap;
+  border:1px solid rgba(108,230,166,.22);border-radius:999px;
+  background:rgba(108,230,166,.07);
+}
+.pill.warn{
+  color:var(--gold);border-color:rgba(244,200,90,.25);background:rgba(244,200,90,.07);
+}
+.hero-card,.panel,.stat,.tile,.shop-item,.bag-card{
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(155deg,rgba(16,33,56,.93),rgba(8,18,32,.93));
+}
+.hero-card{
+  position:relative;padding:26px;display:grid;grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:18px;overflow:hidden;border-radius:23px;
+  background:
+    radial-gradient(circle at 78% 20%,rgba(157,117,255,.24),transparent 17rem),
+    linear-gradient(135deg,rgba(19,38,65,.95),rgba(8,19,34,.95));
+}
+.hero-card h3{margin:11px 0 9px;font-size:clamp(21px,3.4vw,34px)}
+.hero-card p{margin:0;color:#b5c3d7;font-size:13px;line-height:2}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.secondary,.danger{
+  min-height:42px;padding:0 16px;color:#fff;border:0;border-radius:12px;
+}
+.secondary{background:linear-gradient(135deg,#158b82,#0b605d)}
+.secondary.purple{background:linear-gradient(135deg,#7951e7,#5230b7)}
+.secondary.gold{color:#241b07;background:linear-gradient(135deg,#f7d470,#c9912a)}
+.danger{background:linear-gradient(135deg,#bd3c51,#7d2534)}
+.secondary:hover,.danger:hover{filter:brightness(1.1)}
+.gate-art{
+  position:relative;width:150px;height:150px;margin:auto;display:grid;
+  place-items:center;border:2px solid rgba(244,200,90,.5);
+  border-radius:50% 50% 12% 12%;
+  box-shadow:inset 0 0 50px rgba(157,117,255,.35),0 0 0 15px rgba(157,117,255,.05);
+}
+.gate-art:after{
+  content:"";position:absolute;inset:32px;border-radius:inherit;
+  background:radial-gradient(circle,#9d75ff 0%,#35206e 34%,#081322 72%);
+}
+.gate-art span{position:relative;z-index:2;font-size:36px;text-shadow:0 0 18px #fff}
+.stats{margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stat{padding:16px;border-radius:16px}
+.stat i{
+  width:35px;height:35px;display:grid;place-items:center;margin-bottom:11px;
+  border-radius:11px;background:rgba(157,117,255,.12);font-style:normal;
+}
+.stat span{display:block;color:var(--muted);font-size:10px}
+.stat b{display:block;margin-top:6px;font-size:17px}
+.progress{
+  height:7px;margin-top:10px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.07);
+}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--teal))}
+.progress.hp i{background:linear-gradient(90deg,#ff6877,#ffb45a)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.panel{padding:19px;border-radius:18px}
+.panel h3{margin:0 0 7px;font-size:15px}
+.panel p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.rows{margin-top:13px;display:grid;gap:8px}
+.row{
+  min-height:42px;padding:9px 12px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;background:rgba(255,255,255,.025);
+}
+.row span{color:var(--muted);font-size:11px}
+.row b{font-size:11px}
+.tiles{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:4px;
+}
+.tile{
+  position:relative;padding:16px;display:flex;flex-direction:column;gap:8px;
+  color:var(--text);text-align:right;border-radius:16px;
+}
+.tile:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px)}
+.tile i{
+  width:43px;height:43px;display:grid;place-items:center;font-size:21px;
+  font-style:normal;border:1px solid rgba(157,117,255,.2);border-radius:13px;
+  background:rgba(157,117,255,.12);
+}
+.tile b{font-size:13px}
+.tile small{color:var(--muted);font-size:10px;line-height:1.7}
+.badge{
+  position:absolute;top:10px;left:10px;padding:4px 8px;color:var(--muted);
+  font-size:9px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.3);
+}
+.badge.done{color:var(--green);border-color:rgba(108,230,166,.3)}
+.badge.hot{color:var(--gold);border-color:rgba(244,200,90,.3)}
+.exchange{
+  margin-bottom:14px;padding:19px;border:1px solid rgba(244,200,90,.18);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 85% 10%,rgba(244,200,90,.1),transparent 15rem),
+    linear-gradient(145deg,rgba(24,38,57,.95),rgba(10,20,35,.95));
+}
+.exchange h3{margin:0 0 7px}
+.exchange p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.exchange .secondary{width:100%;margin-top:14px}
+.rule-box{
+  margin-top:12px;padding:12px;color:#d8cbff;font-size:11px;line-height:1.9;
+  border:1px solid rgba(157,117,255,.24);border-radius:12px;
+  background:rgba(157,117,255,.07);
+}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.shop-item{
+  min-height:190px;padding:18px;display:flex;flex-direction:column;border-radius:18px;
+}
+.shop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:11px}
+.item-icon{
+  width:45px;height:45px;display:grid;place-items:center;font-size:21px;
+  border:1px solid rgba(157,117,255,.22);border-radius:13px;
+  background:rgba(157,117,255,.1);
+}
+.price{
+  padding:6px 10px;color:#ded4ff;font-size:11px;
+  border:1px solid rgba(157,117,255,.3);border-radius:999px;
+  background:rgba(157,117,255,.09);
+}
+.price.coin{
+  color:#ffe6a8;border-color:rgba(244,200,90,.3);background:rgba(244,200,90,.08);
+}
+.shop-item h3{margin:13px 0 6px;font-size:15px}
+.shop-item p{margin:0 0 14px;flex:1;color:var(--muted);font-size:11px;line-height:1.8}
+.shop-btn{
+  min-height:39px;color:#fff;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#7250d5,#4b2ca8);
+}
+.shop-btn.coin{color:#241b07;background:linear-gradient(135deg,#caa23e,#96711c)}
+.form-panel{
+  max-width:700px;padding:24px;border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);
+  background:
+    radial-gradient(circle at 90% 0%,rgba(157,117,255,.15),transparent 18rem),
+    linear-gradient(145deg,rgba(16,33,56,.95),rgba(7,17,30,.95));
+}
+.owner-banner{
+  margin-bottom:16px;padding:15px;color:#e7ddff;font-size:11px;line-height:1.9;
+  border:1px solid rgba(157,117,255,.25);border-radius:14px;
+  background:rgba(157,117,255,.08);
+}
+.owner-banner b{color:var(--gold)}
+.history{display:grid;gap:8px}
+.history-row{
+  min-height:60px;padding:11px 14px;display:flex;align-items:center;
+  justify-content:space-between;gap:13px;border:1px solid var(--line);
+  border-radius:14px;background:rgba(13,28,49,.75);
+}
+.history-main{display:flex;align-items:center;gap:10px}
+.history-icon{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:11px;
+  background:rgba(157,117,255,.1);
+}
+.history-row b{display:block;font-size:12px}
+.history-row span{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.history-side{text-align:left;direction:ltr}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.empty{
+  padding:48px 18px;color:var(--muted);text-align:center;
+  border:1px dashed var(--line);border-radius:17px;background:rgba(255,255,255,.02);
+}
+.empty b{display:block;margin-bottom:8px;color:#fff}
+.warning{
+  padding:15px;color:#ffd7a1;font-size:11px;line-height:1.9;
+  border:1px solid rgba(255,181,81,.25);border-radius:14px;
+  background:rgba(255,181,81,.07);
+}
+.battle{
+  overflow:hidden;border:1px solid var(--line);border-radius:21px;
+  box-shadow:var(--shadow);
+  background:linear-gradient(160deg,rgba(18,30,52,.96),rgba(7,15,28,.96));
+}
+.battle-stage{
+  position:relative;min-height:210px;padding:20px;display:flex;align-items:center;
+  justify-content:space-around;gap:14px;
+  background:radial-gradient(circle at 50% 120%,rgba(94,57,201,.3),transparent 20rem);
+}
+.combatant{text-align:center;z-index:1;min-width:125px}
+.sprite{
+  width:104px;height:104px;margin:0 auto 9px;display:grid;place-items:center;
+  font-size:50px;border:2px solid var(--line);border-radius:50%;
+  background:rgba(0,0,0,.25);box-shadow:0 0 36px rgba(157,117,255,.2);
+}
+.sprite.foe{
+  border-color:rgba(255,104,119,.4);box-shadow:0 0 36px rgba(255,104,119,.2);
+}
+.combatant b{display:block;font-size:13px}
+.combatant small{color:var(--muted);font-size:10px}
+.hpbar{
+  width:125px;height:9px;margin:8px auto 0;overflow:hidden;
+  border-radius:99px;background:rgba(255,255,255,.08);
+}
+.hpbar i{display:block;height:100%}
+.hpbar.me i{background:linear-gradient(90deg,#6ce6a6,#43d9c3)}
+.hpbar.foe i{background:linear-gradient(90deg,#ff6877,#ffb45a)}
+.vs{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:19px;color:var(--muted);opacity:.4;
+}
+.battle-log{
+  max-height:108px;overflow-y:auto;padding:11px 15px;color:#c7d3e4;
+  font-size:11px;line-height:1.9;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);background:rgba(0,0,0,.2);
+}
+.battle-log div{padding:2px 0}
+.battle-actions{padding:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.action-btn{
+  min-height:49px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;color:#fff;font-size:12px;
+  border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(135deg,#243a5e,#172943);
+}
+.action-btn small{font-size:9px;color:var(--muted)}
+.action-btn.attack{background:linear-gradient(135deg,#bd3c51,#7d2534)}
+.action-btn.skill{background:linear-gradient(135deg,#7951e7,#5230b7)}
+.action-btn.flee{background:linear-gradient(135deg,#334155,#1e293b)}
+.bag-hero{
+  padding:22px;border:1px solid rgba(157,117,255,.25);border-radius:21px;
+  box-shadow:var(--shadow);
+  background:
+    radial-gradient(circle at 85% 15%,rgba(157,117,255,.22),transparent 18rem),
+    linear-gradient(145deg,rgba(18,36,62,.97),rgba(8,18,32,.97));
+}
+.bag-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px;
+}
+.bag-title{display:flex;align-items:center;gap:12px}
+.bag-icon{
+  width:56px;height:56px;display:grid;place-items:center;font-size:29px;
+  border:1px solid rgba(244,200,90,.3);border-radius:17px;
+  background:rgba(244,200,90,.09);
+}
+.bag-title h3{margin:0 0 6px;font-size:18px}
+.bag-title p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.bag-count{text-align:left}
+.bag-count b{display:block;color:var(--gold);font-size:22px}
+.bag-count span{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.bag-meter{
+  height:13px;padding:2px;overflow:hidden;border:1px solid var(--line);
+  border-radius:999px;background:rgba(0,0,0,.3);
+}
+.bag-meter i{
+  display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#43d9c3,#9d75ff);
+  transition:width .25s;
+}
+.bag-meter.full i{background:linear-gradient(90deg,#ff6877,#ffb45a)}
+.bag-meta{
+  margin-top:9px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;color:var(--muted);font-size:10px;
+}
+.bag-grid{
+  margin-top:15px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+.bag-card{padding:15px;border-radius:16px;text-align:center}
+.bag-card i{
+  width:42px;height:42px;margin:0 auto 9px;display:grid;place-items:center;
+  font-size:21px;font-style:normal;border-radius:13px;background:rgba(157,117,255,.1);
+}
+.bag-card b{display:block;font-size:18px}
+.bag-card span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.upgrade-grid{
+  margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:13px;
+}
+.upgrade-card{
+  padding:20px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,rgba(17,34,57,.95),rgba(8,18,32,.95));
+}
+.upgrade-card h3{margin:0 0 7px;font-size:16px}
+.upgrade-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.upgrade-price{
+  margin:14px 0;padding:12px;text-align:center;font-size:17px;color:var(--gold);
+  border:1px solid rgba(244,200,90,.2);border-radius:12px;background:rgba(244,200,90,.06);
+  overflow-wrap:anywhere;
+}
+.upgrade-price.gem{
+  color:#d8cbff;border-color:rgba(157,117,255,.25);background:rgba(157,117,255,.07);
+}
+.upgrade-card button{width:100%}
+.mobile-nav{display:none}
+#toast{
+  position:fixed;z-index:100;right:50%;bottom:22px;min-width:230px;
+  max-width:min(420px,calc(100% - 28px));padding:12px 16px;color:#fff;
+  font-size:12px;line-height:1.7;text-align:center;pointer-events:none;
+  opacity:0;transform:translate(50%,30px);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;background:rgba(5,13,24,.95);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);transition:.25s;
+}
+#toast.show{opacity:1;transform:translate(50%,0)}
+#toast.error{border-color:rgba(255,104,119,.45)}
+#crash{
+  position:fixed;z-index:999;inset:0;display:none;place-items:center;
+  padding:24px;color:#fff;text-align:center;background:#050b14;
+}
+#crash div{
+  max-width:440px;padding:24px;border:1px solid var(--line);
+  border-radius:18px;background:#0d1c31;
+}
+@media(max-width:900px){
+  .auth{grid-template-columns:1fr;padding:16px 0}
+  .hero{min-height:auto;padding:26px}
+  .hero-copy{padding:38px 0}
+  .auth-panel{min-height:auto}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .mobile-nav{
+    position:fixed;z-index:50;right:9px;bottom:calc(9px + env(safe-area-inset-bottom));
+    left:9px;padding:6px;display:flex;justify-content:flex-start;gap:4px;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    border:1px solid var(--line);border-radius:17px;background:rgba(6,15,27,.95);
+    box-shadow:0 18px 50px rgba(0,0,0,.5);
+  }
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav .nav{width:auto;min-width:48px;padding:0 10px;justify-content:center}
+  .mobile-nav .nav span{display:none}
+  .shell{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  .bag-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+  .hero{padding:20px}
+  .hero-copy{padding:32px 0}
+  .facts,.two-col,.shop-grid,.upgrade-grid{grid-template-columns:1fr}
+  .auth-panel{padding:20px 16px}
+  .topbar{position:relative;top:0;align-items:flex-start;flex-direction:column}
+  .wallets{width:100%}
+  .chip{flex:1;min-width:90px}
+  .hero-card{padding:18px 15px;grid-template-columns:1fr}
+  .gate-art{width:115px;height:115px}
+  .page-head{align-items:flex-start;flex-direction:column}
+  .battle-actions{grid-template-columns:repeat(2,1fr)}
+  .sprite{width:86px;height:86px;font-size:42px}
+  .hpbar{width:104px}
+  .bag-heading{align-items:flex-start}
+}
+@media(max-width:430px){
+  .bag-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="strip"><b>قانون اقتصاد:</b> جَم فقط توسط مالک داده می‌شود و هر ۱ جَم به ۵٬۰۰۰ سکه تبدیل می‌شود.</div>
+<main id="app"></main>
+<div id="toast"></div>
+<div id="crash">
+  <div>
+    <b>بازی به‌درستی بارگذاری نشد</b>
+    <p>صفحه را یک‌بار تازه‌سازی کن. ذخیره بازی پاک نشده است.</p>
+    <button class="secondary" data-act="reload">بارگذاری دوباره</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+var SAVE_KEY="hgates_final_v2";
+var OLD_SAVE_KEY="hgates_final_v1";
+var OWNER_USERNAME="YS3615";
+var OWNER_PASSWORD="Yaser27293615";
+var GEM_TO_GOLD=5000;
+var MAX_LEVEL=100;
+var STAGES_PER_REGION=3;
+
+var BAG_BASE=50;
+var BAG_STEP=10;
+var BAG_MAX=500;
+var BAG_MAX_LEVEL=(BAG_MAX-BAG_BASE)/BAG_STEP;
+var BAG_GOLD_BASE=500000;
+var BAG_GEM_BASE=100;
+var BAG_FIELDS=["potions","bombs","crystals","iron","herb"];
+var BAG_LABELS={potions:"معجون",bombs:"بمب",crystals:"کریستال",iron:"آهن",herb:"گیاه"};
+var BAG_ICONS={potions:"🧪",bombs:"💣",crystals:"💎",iron:"⛏",herb:"🌿"};
+
+var CLASSES={
+  warrior:{name:"جنگجو",group:"رزمی",icon:"⚔",hp:165,atk:16,def:12,hpGain:26,atkGain:4,defGain:3,skill:"ضربه سپر",kind:"stun",skillDesc:"آسیب و گیج کردن دشمن",home:"سنگ‌بید"},
+  paladin:{name:"شوالیه مقدس",group:"رزمی",icon:"🛡",hp:180,atk:14,def:16,hpGain:28,atkGain:3,defGain:4,skill:"نور شفابخش",kind:"heal",skillDesc:"بازیابی جان",home:"دژ سپیدار"},
+  berserker:{name:"سرکش خشمگین",group:"رزمی",icon:"🪓",hp:150,atk:22,def:7,hpGain:24,atkGain:6,defGain:2,skill:"غرش خونین",kind:"buff",skillDesc:"افزایش حمله در نبرد",home:"کوه‌پاره"},
+  monk:{name:"راهب",group:"رزمی",icon:"✊",hp:140,atk:18,def:10,hpGain:22,atkGain:5,defGain:3,skill:"ضربه چندگانه",kind:"multi",skillDesc:"دو ضربه پیاپی",home:"صومعه مه"},
+  rogue:{name:"دزد سایه",group:"رزمی",icon:"🗡",hp:128,atk:21,def:6,hpGain:20,atkGain:6,defGain:2,skill:"ضربه مهلک",kind:"nuke",skillDesc:"آسیب بسیار سنگین",home:"کوچه تاریک"},
+  ranger:{name:"کمانگیر",group:"رزمی",icon:"🏹",hp:132,atk:19,def:7,hpGain:20,atkGain:5,defGain:2,skill:"تیر زهرآگین",kind:"nuke",skillDesc:"آسیب سنگین از راه دور",home:"بیشه سبز"},
+  mage:{name:"جادوگر",group:"جادویی",icon:"🔮",hp:108,atk:25,def:4,hpGain:16,atkGain:7,defGain:1,skill:"گلوله آتش",kind:"nuke",skillDesc:"آسیب جادویی سنگین",home:"برج آبی"},
+  necromancer:{name:"احضارگر مرگ",group:"جادویی",icon:"💀",hp:112,atk:23,def:4,hpGain:17,atkGain:6,defGain:1,skill:"مکیدن زندگی",kind:"drain",skillDesc:"آسیب و بازیابی جان",home:"گورستان کهن"},
+  druid:{name:"درویش طبیعت",group:"جادویی",icon:"🌿",hp:130,atk:18,def:8,hpGain:21,atkGain:5,defGain:2,skill:"نوزایی",kind:"heal",skillDesc:"بازیابی جان",home:"دل جنگل"},
+  summoner:{name:"فراخوان",group:"جادویی",icon:"🐉",hp:118,atk:20,def:5,hpGain:18,atkGain:6,defGain:1,skill:"همراه اهریمنی",kind:"summon",skillDesc:"آسیب سنگین همراه",home:"دایره نمادها"},
+  elementalist:{name:"عنصرباز",group:"جادویی",icon:"🔥",hp:114,atk:24,def:4,hpGain:17,atkGain:7,defGain:1,skill:"توفان عناصر",kind:"multi",skillDesc:"دو ضربه عنصری",home:"چهار ستون"},
+  bard:{name:"نوازنده",group:"جادویی",icon:"🎵",hp:122,atk:17,def:6,hpGain:19,atkGain:5,defGain:2,skill:"سرود نبرد",kind:"buff",skillDesc:"افزایش حمله در نبرد",home:"میخانه ترانه"},
+  blacksmith:{name:"آهنگر",group:"سازنده",icon:"🔨",hp:160,atk:15,def:13,hpGain:25,atkGain:4,defGain:3,skill:"ضربه پتک",kind:"stun",skillDesc:"آسیب و گیج کردن دشمن",home:"کوره سرخ",craft:"سلاح، زره و بمب"},
+  alchemist:{name:"کیمیاگر",group:"سازنده",icon:"⚗",hp:126,atk:18,def:7,hpGain:19,atkGain:5,defGain:2,skill:"پاشش اسید",kind:"nuke",skillDesc:"آسیب شیمیایی",home:"کارگاه دود",craft:"معجون و اکسیر"},
+  enchanter:{name:"افسونگر",group:"سازنده",icon:"💎",hp:116,atk:21,def:5,hpGain:18,atkGain:6,defGain:1,skill:"انفجار کریستال",kind:"nuke",skillDesc:"آسیب افسونی",home:"تالار بلور",craft:"کریستال و جواهر"},
+  cook:{name:"آشپز",group:"سازنده",icon:"🍳",hp:150,atk:14,def:11,hpGain:24,atkGain:4,defGain:3,skill:"دیگ جوشان",kind:"heal",skillDesc:"بازیابی جان",home:"آشپزخانه بزرگ",craft:"غذا و خوراک تقویتی"}
+};
+
+var CLASS_GROUPS=["رزمی","جادویی","سازنده"];
+
+var REGIONS=[
+  "دشت سنگ‌بید","تالاب نقره‌ای","گذرگاه بادی","جنگل زمزمه","معدن متروک",
+  "برج ماه شکسته","کویر استخوان","دره یخ‌زده","باتلاق سمی","قلعه ویران",
+  "کوهستان اژدها","شهر زیرزمینی","دریای خاکستر","معبد گمشده","باغ وحشت",
+  "بندر تاریک","کاخ نفرین‌شده","گدازه‌های سرخ","آسمان‌خراش جادو","تختگاه ابدی"
+];
+
+var REGION_ICONS=[
+  "🌾","💧","🌬","🌲","⛏","🌙","💀","❄","☠","🏯",
+  "🐲","🕳","🌫","🛕","🥀","⚓","🏰","🌋","☁","👑"
+];
+
+var BOSSES=[
+  "اژدهای خاموش","سرور ماه شکسته","پادشاه استخوان","دیو یخی","مار باتلاق",
+  "ارباب قلعه","اژدهای سرخ","پادشاه زیرزمین","لویاتان خاکستر","نگهبان معبد",
+  "باغبان وحشت","ناخدای روح","اشباح کاخ","ققنوس گدازه","خدای جادو",
+  "ارباب بندر","شاه شیاطین","اژدهای آتش ازلی","خداوند آسمان","فرمانروای صد دروازه"
+];
+
+var MONSTERS=[
+  "گرگ خاکستری","دزد راه","خفاش غول","اسکلت جنگی","عنکبوت سمی",
+  "گولم سنگی","شبح سرگردان","اژدهای کوچک","ساحره سیاه","شیطان شاخدار",
+  "گارگویل","کرم زمین"
+];
+
+var ERA_NAMES=[
+  "سکونت‌گاه اولیه","دهکده نوپا","روستای آباد","قصبه بزرگ","شهر کوچک",
+  "شهر آباد","شهر بزرگ","کلان‌شهر","پایتخت","تختگاه زرین","تختگاه ابدی"
+];
+
+var GEM_ITEMS=[
+  {key:"legendBox",icon:"🎁",name:"جعبه افسانه‌ای",desc:"۲۵٬۰۰۰ سکه، ۱۰ معجون و ۱۵ کریستال (نیاز به فضای کوله).",price:3},
+  {key:"reclass",icon:"🔁",name:"سنگ تغییر کلاس",desc:"یک مجوز تغییر کلاس می‌دهد.",price:5},
+  {key:"fastTravel",icon:"👢",name:"چکمه سفر آنی",desc:"سفر یک‌دقیقه‌ای را حذف می‌کند.",price:8},
+  {key:"armySlot",icon:"🧟",name:"اسلات ارتش",desc:"یک جایگاه به ظرفیت ارتش اضافه می‌کند.",price:4},
+  {key:"goldSkin",icon:"✨",name:"پوسته طلایی",desc:"ظاهر طلایی ویژه قهرمان را باز می‌کند.",price:2},
+  {key:"energyCap",icon:"⚡",name:"سقف انرژی +۳",desc:"حداکثر انرژی را سه واحد بالا می‌برد.",price:6}
+];
+
+var COIN_ITEMS=[
+  {key:"potion",icon:"🧪",name:"معجون درمان",desc:"۴۰٪ جان را در نبرد باز می‌گرداند.",price:120,field:"potions"},
+  {key:"bomb",icon:"💣",name:"بمب آتشین",desc:"آسیب ثابت سنگین به دشمن.",price:200,field:"bombs"},
+  {key:"crystal",icon:"💎",name:"کریستال خام",desc:"ماده پایه ساخت و ارتقا.",price:260,field:"crystals"}
+];
+
+var state=null;
+var currentPage="home";
+var authMode="login";
+var overlay=null;
+var toastTimer=null;
+var resetArmed=false;
+var tg=null;
+window.__ready=false;
+
+function tgInit(){
+  try{
+    if(window.Telegram&&window.Telegram.WebApp){
+      tg=window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      if(typeof tg.disableVerticalSwipes==="function")tg.disableVerticalSwipes();
+      if(typeof tg.setHeaderColor==="function")tg.setHeaderColor("#07101c");
+      if(typeof tg.setBackgroundColor==="function")tg.setBackgroundColor("#050b14");
+      if(tg.BackButton&&typeof tg.BackButton.onClick==="function"){
+        tg.BackButton.onClick(function(){tgBack();});
+      }
+    }
+  }catch(error){}
+}
+
+function tgHaptic(type){
+  try{
+    if(!tg||!tg.HapticFeedback)return;
+    if(type==="error"&&tg.HapticFeedback.notificationOccurred){
+      tg.HapticFeedback.notificationOccurred("error");
+    }else if(type==="success"&&tg.HapticFeedback.notificationOccurred){
+      tg.HapticFeedback.notificationOccurred("success");
+    }else if(tg.HapticFeedback.impactOccurred){
+      tg.HapticFeedback.impactOccurred("light");
+    }
+  }catch(error){}
+}
+
+function tgBack(){
+  var user=currentUser();
+  if(!user)return;
+  if(user.battle)return;
+  if(overlay){overlay=null;render();return;}
+  if(currentPage!=="home"){currentPage="home";render();return;}
+}
+
+function tgSyncBackButton(){
+  try{
+    if(!tg||!tg.BackButton)return;
+    var user=currentUser();
+    var show=!!user&&!user.battle&&(!!overlay||currentPage!=="home");
+    if(show)tg.BackButton.show();else tg.BackButton.hide();
+  }catch(error){}
+}
+
+function usernameKey(value){
+  var map={"0":"o","1":"l","i":"l","I":"l","l":"l","L":"l","5":"s","8":"b","9":"g","2":"z"};
+  return String(value||"")
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .split("")
+    .map(function(char){return map[char]||char;})
+    .join("")
+    .replace(/[_\-.]/g,"");
+}
+
+function hashString(text){
+  var h1=0xdeadbeef^text.length;
+  var h2=0x41c6ce57^text.length;
+  var i;
+  var code;
+  for(i=0;i<text.length;i++){
+    code=text.charCodeAt(i);
+    h1=Math.imul(h1^code,2654435761);
+    h2=Math.imul(h2^code,1597334677);
+  }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
+}
+
+function passwordHash(username,password){
+  return hashString(usernameKey(username)+"|hundred-gates-v2|"+String(password));
+}
+
+function faNumber(value){
+  if(value===Infinity)return "∞";
+  try{return Number(value||0).toLocaleString("fa-IR");}
+  catch(error){return String(value||0);}
+}
+
+function faDate(timestamp){
+  try{
+    return new Date(timestamp).toLocaleString("fa-IR",{
+      month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"
+    });
+  }catch(error){return "";}
+}
+
+function escapeHtml(value){
+  return String(value==null?"":value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function inputValue(id){
+  var element=document.getElementById(id);
+  return element?element.value:"";
+}
+
+function localDayKey(){
+  var date=new Date();
+  return date.getFullYear()+"-"+
+    String(date.getMonth()+1).padStart(2,"0")+"-"+
+    String(date.getDate()).padStart(2,"0");
+}
+
+function showToast(message,type){
+  var element=document.getElementById("toast");
+  if(!element)return;
+  element.textContent=message;
+  element.className="show "+(type==="error"?"error":"");
+  tgHaptic(type==="error"?"error":"success");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){element.className="";},3200);
+}
+
+function maxHp(user){
+  var cls=CLASSES[user.classId]||CLASSES.warrior;
+  return Math.round(cls.hp+cls.hpGain*(user.level-1)+user.armor*12+user.statBonus*6);
+}
+
+function attackOf(user){
+  var cls=CLASSES[user.classId]||CLASSES.warrior;
+  return Math.round(cls.atk+cls.atkGain*(user.level-1)+user.weapon*5+user.statBonus*3);
+}
+
+function defenceOf(user){
+  var cls=CLASSES[user.classId]||CLASSES.warrior;
+  return Math.round(cls.def+cls.defGain*(user.level-1)+user.armor*3+user.statBonus*2);
+}
+
+function xpFor(level){
+  return Math.floor(180*Math.pow(level,1.72)+250*level+400);
+}
+
+function tierOf(user){
+  return Math.min(10,Math.floor(user.level/10));
+}
+
+function fullHeal(user){
+  user.hp=maxHp(user);
+}
+
+/* کوله */
+function bagCapacity(user){
+  return Math.min(BAG_MAX,BAG_BASE+BAG_STEP*(user.bagLevel||0));
+}
+
+function bagUsed(user){
+  var total=0;
+  BAG_FIELDS.forEach(function(field){
+    total+=Math.max(0,Math.floor(user.inventory[field]||0));
+  });
+  return total;
+}
+
+function bagFree(user){
+  return Math.max(0,bagCapacity(user)-bagUsed(user));
+}
+
+function bagCost(level){
+  var multiplier=Math.pow(2,level);
+  return{
+    gold:BAG_GOLD_BASE*multiplier,
+    gems:BAG_GEM_BASE*multiplier
+  };
+}
+
+function addItem(user,field,amount){
+  if(BAG_FIELDS.indexOf(field)===-1){
+    user.inventory[field]=(user.inventory[field]||0)+amount;
+    return amount;
+  }
+  var allowed=Math.min(amount,bagFree(user));
+  if(allowed>0){
+    user.inventory[field]=(user.inventory[field]||0)+allowed;
+  }
+  return allowed;
+}
+
+function createHero(id,username,passHash,isOwner,classId){
+  if(!CLASSES[classId])classId="warrior";
+  var user={
+    id:id,
+    username:username,
+    usernameKey:usernameKey(username),
+    passHash:passHash,
+    isOwner:!!isOwner,
+    failedAttempts:0,
+    lockedUntil:0,
+    createdAt:Date.now(),
+    gems:0,
+    gold:isOwner?500000:80,
+    classId:classId,
+    level:isOwner?100:1,
+    xp:0,
+    hp:0,
+    energy:isOwner?60:10,
+    maxEnergy:isOwner?60:10,
+    energyAt:Date.now(),
+    weapon:isOwner?30:1,
+    armor:isOwner?30:1,
+    statBonus:isOwner?20:0,
+    bagLevel:isOwner?BAG_MAX_LEVEL:0,
+    inventory:{
+      potions:isOwner?99:3,
+      bombs:isOwner?99:1,
+      crystals:isOwner?99:0,
+      iron:2,
+      herb:3,
+      reclass:isOwner?9:0,
+      armySlots:isOwner?10:1
+    },
+    perks:{fastTravel:!!isOwner,goldSkin:!!isOwner},
+    campaign:isOwner?20:0,
+    gates:isOwner?11:1,
+    battle:null,
+    travel:null,
+    lastDaily:""
+  };
+  fullHeal(user);
+  return user;
+}
+
+function createMonster(regionIndex,stage,isBoss){
+  var regionNumber=regionIndex+1;
+  var monster={
+    name:isBoss
+      ?BOSSES[Math.min(regionIndex,BOSSES.length-1)]
+      :MONSTERS[(regionIndex+stage)%MONSTERS.length],
+    level:regionNumber*5,
+    maxHp:Math.round((70+regionNumber*55)*(isBoss?2.4:1)),
+    attack:Math.round((11+regionNumber*6)*(isBoss?1.5:1)),
+    defence:Math.round((3+regionNumber*3)*(isBoss?1.4:1)),
+    xp:Math.round(regionNumber*34*(isBoss?3:1)),
+    gold:Math.round(regionNumber*22*(isBoss?4:1)),
+    isBoss:!!isBoss
+  };
+  monster.hp=monster.maxHp;
+  return monster;
+}
+
+function blankState(){
+  var owner=createHero(
+    "owner_ys3615",OWNER_USERNAME,
+    passwordHash(OWNER_USERNAME,OWNER_PASSWORD),true,"warrior"
+  );
+  return{version:2,sessionUserId:null,users:[owner],ledger:[]};
+}
+
+function sanitizeUser(user){
+  if(!user||typeof user!=="object")return null;
+
+  if(!CLASSES[user.classId])user.classId="warrior";
+  user.inventory=user.inventory||{};
+  user.perks=user.perks||{};
+
+  ["potions","bombs","crystals","iron","herb","reclass","armySlots"].forEach(function(key){
+    if(typeof user.inventory[key]!=="number"||!isFinite(user.inventory[key])){
+      user.inventory[key]=0;
+    }
+    user.inventory[key]=Math.max(0,Math.floor(user.inventory[key]));
+  });
+  if(user.inventory.armySlots<1)user.inventory.armySlots=1;
+
+  var numericDefaults={
+    gems:0,gold:0,level:1,xp:0,energy:10,maxEnergy:10,
+    weapon:1,armor:1,statBonus:0,campaign:0,gates:1,bagLevel:0
+  };
+  Object.keys(numericDefaults).forEach(function(key){
+    if(typeof user[key]!=="number"||!isFinite(user[key])){
+      user[key]=numericDefaults[key];
+    }
+  });
+
+  user.gems=Math.max(0,Math.floor(user.gems));
+  user.gold=Math.max(0,Math.floor(user.gold));
+  user.level=Math.max(1,Math.min(MAX_LEVEL,Math.floor(user.level)));
+  user.xp=Math.max(0,Math.floor(user.xp));
+  user.energy=Math.max(0,Math.floor(user.energy));
+  user.maxEnergy=Math.max(1,Math.min(60,Math.floor(user.maxEnergy)));
+  user.energy=Math.min(user.energy,user.maxEnergy);
+  user.weapon=Math.max(1,Math.floor(user.weapon));
+  user.armor=Math.max(1,Math.floor(user.armor));
+  user.statBonus=Math.max(0,Math.floor(user.statBonus));
+  user.campaign=Math.max(0,Math.min(20,Math.floor(user.campaign)));
+  user.gates=Math.max(1,Math.min(11,Math.floor(user.gates)));
+  user.bagLevel=Math.max(0,Math.min(BAG_MAX_LEVEL,Math.floor(user.bagLevel)));
+
+  user.perks.fastTravel=!!user.perks.fastTravel;
+  user.perks.goldSkin=!!user.perks.goldSkin;
+
+  if(!user.energyAt)user.energyAt=Date.now();
+  if(typeof user.lastDaily!=="string")user.lastDaily="";
+
+  user.username=String(user.username||"Player");
+  user.usernameKey=usernameKey(user.username);
+
+  if(user.isOwner){
+    user.username=OWNER_USERNAME;
+    user.usernameKey=usernameKey(OWNER_USERNAME);
+    user.passHash=passwordHash(OWNER_USERNAME,OWNER_PASSWORD);
+    user.bagLevel=BAG_MAX_LEVEL;
+  }
+
+  if(typeof user.hp!=="number"||!isFinite(user.hp)||user.hp<=0){
+    user.hp=maxHp(user);
+  }
+  user.hp=Math.min(user.hp,maxHp(user));
+
+  user.battle=null;
+  user.travel=null;
+  return user;
+}
+
+function migrateOldSave(){
+  try{
+    var oldRaw=localStorage.getItem(OLD_SAVE_KEY);
+    if(!oldRaw)return null;
+    var oldState=JSON.parse(oldRaw);
+    if(!oldState||!Array.isArray(oldState.users))return null;
+
+    var migrated={
+      version:2,
+      sessionUserId:oldState.sid||null,
+      users:[],
+      ledger:Array.isArray(oldState.led)?oldState.led.map(function(item){
+        return{
+          id:item.id||("tx_"+Date.now()),
+          userId:item.u,
+          change:Number(item.ch)||0,
+          reason:item.why||"تراکنش قدیمی",
+          counterpart:item.who||"",
+          balance:item.bal,
+          at:item.at||Date.now()
+        };
+      }):[]
+    };
+
+    oldState.users.forEach(function(oldUser){
+      var inv=oldUser.inv||{};
+      var perk=oldUser.perk||{};
+      var user={
+        id:oldUser.id,
+        username:oldUser.name,
+        usernameKey:oldUser.key,
+        passHash:oldUser.hash,
+        isOwner:!!oldUser.owner,
+        failedAttempts:oldUser.fails||0,
+        lockedUntil:oldUser.lock||0,
+        createdAt:oldUser.made||Date.now(),
+        gems:Number(oldUser.gems)||0,
+        gold:Number(oldUser.gold)||0,
+        classId:oldUser.cls||"warrior",
+        level:Number(oldUser.lv)||1,
+        xp:Number(oldUser.xp)||0,
+        hp:Number(oldUser.hp)||0,
+        energy:Number(oldUser.en)||0,
+        maxEnergy:Number(oldUser.maxEn)||10,
+        energyAt:oldUser.enAt||Date.now(),
+        weapon:Number(oldUser.weapon)||1,
+        armor:Number(oldUser.armor)||1,
+        statBonus:Number(oldUser.bonus)||0,
+        bagLevel:0,
+        inventory:{
+          potions:Number(inv.potions)||0,
+          bombs:Number(inv.bombs)||0,
+          crystals:Number(inv.crystals)||0,
+          iron:Number(inv.iron)||0,
+          herb:Number(inv.herb)||0,
+          reclass:Number(inv.reclass)||0,
+          armySlots:Number(inv.army)||1
+        },
+        perks:{fastTravel:!!perk.fast,goldSkin:!!perk.skin},
+        campaign:Number(oldUser.camp)||0,
+        gates:Number(oldUser.gates)||1,
+        battle:null,
+        travel:null,
+        lastDaily:oldUser.daily||""
+      };
+      var clean=sanitizeUser(user);
+      if(clean)migrated.users.push(clean);
+    });
+
+    if(!migrated.users.length)return null;
+    return migrated;
+  }catch(error){return null;}
+}
+
+function loadState(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      if(parsed&&parsed.version===2&&Array.isArray(parsed.users)){
+        parsed.ledger=Array.isArray(parsed.ledger)?parsed.ledger:[];
+        parsed.users=parsed.users.map(sanitizeUser).filter(Boolean);
+        if(!parsed.users.some(function(user){return user.isOwner;})){
+          parsed.users.push(createHero(
+            "owner_ys3615",OWNER_USERNAME,
+            passwordHash(OWNER_USERNAME,OWNER_PASSWORD),true,"warrior"
+          ));
+        }
+        return parsed;
+      }
+    }
+    var migrated=migrateOldSave();
+    if(migrated){
+      localStorage.setItem(SAVE_KEY,JSON.stringify(migrated));
+      return migrated;
+    }
+  }catch(error){}
+
+  var fresh=blankState();
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(fresh));}catch(error){}
+  return fresh;
+}
+
+function saveState(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(error){}
+}
+
+function currentUser(){
+  if(!state||!Array.isArray(state.users))return null;
+  return state.users.find(function(user){return user.id===state.sessionUserId;})||null;
+}
+
+function addLedger(userId,change,reason,counterpart,balance){
+  state.ledger.unshift({
+    id:"tx_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
+    userId:userId,
+    change:change,
+    reason:reason,
+    counterpart:counterpart||"",
+    balance:balance,
+    at:Date.now()
+  });
+  state.ledger=state.ledger.slice(0,300);
+}
+
+function tickUser(user){
+  if(!user)return;
+  var now=Date.now();
+  var elapsed=Math.floor((now-(user.energyAt||now))/60000);
+  if(elapsed>0&&user.energy<user.maxEnergy){
+    user.energy=Math.min(user.maxEnergy,user.energy+elapsed);
+    user.energyAt=now;
+  }else if(user.energy>=user.maxEnergy){
+    user.energyAt=now;
+  }
+}
+
+function pageHead(title,subtitle,pill){
+  return '<div class="page-head">'+
+    '<div><h2>'+escapeHtml(title)+'</h2><p>'+subtitle+'</p></div>'+
+    (pill||"")+
+  '</div>';
+}
+
+function infoRow(label,value){
+  return '<div class="row"><span>'+label+'</span><b>'+value+'</b></div>';
+}
+
+function statCard(icon,label,value,percent,kind){
+  return '<div class="stat">'+
+    '<i>'+icon+'</i><span>'+label+'</span><b>'+value+'</b>'+
+    (percent==null?"":'<div class="progress '+(kind||"")+'"><i style="width:'+Math.max(0,Math.min(100,percent))+'%"></i></div>')+
+  '</div>';
+}
+
+function tile(action,icon,value,title,subtitle){
+  return '<button class="tile" data-act="'+action+'" data-a="'+value+'">'+
+    '<i>'+icon+'</i><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(subtitle)+'</small>'+
+  '</button>';
+}
+
+function render(){
+  try{
+    var user=currentUser();
+    if(user){
+      tickUser(user);
+      document.getElementById("app").innerHTML=renderApp(user);
+      saveState();
+    }else{
+      document.getElementById("app").innerHTML=renderAuth();
+    }
+    tgSyncBackButton();
+    window.__ready=true;
+  }catch(error){
+    console.error(error);
+    document.getElementById("app").innerHTML=
+      '<div class="shell"><div class="empty"><b>خطای غیرمنتظره</b>'+
+        escapeHtml(error&&error.message?error.message:"خطای نامشخص")+
+        '<br><br><button class="secondary" data-act="reload">بارگذاری دوباره</button>'+
+      '</div></div>';
+  }
+}
+
+function classOptions(selected){
+  var output="";
+  CLASS_GROUPS.forEach(function(group){
+    output+='<optgroup label="'+group+'">';
+    Object.keys(CLASSES).forEach(function(id){
+      var cls=CLASSES[id];
+      if(cls.group===group){
+        output+='<option value="'+id+'"'+(id===selected?" selected":"")+'>'+cls.icon+" "+cls.name+'</option>';
+      }
+    });
+    output+='</optgroup>';
+  });
+  return output;
+}
+
+function renderAuth(){
+  var login=authMode==="login";
+  return '<section class="auth">'+
+    '<div class="hero">'+
+      '<div class="brand"><div class="mark">◈</div><div><h1>افسانه صد دروازه</h1><p>مینی‌اپ تلگرام</p></div></div>'+
+      '<div class="hero-copy">'+
+        '<span class="eyebrow">💠 اقتصاد کنترل‌شده جَم</span>'+
+        '<h2>دروازه را باز کن،<br><span>افسانه بساز.</span></h2>'+
+        '<p>۱۶ کلاس، ۲۰ منطقه، نبرد نوبتی، کوله قابل ارتقا تا ۵۰۰ فضا و اقتصادی که در آن جَم فقط توسط مالک توزیع می‌شود.</p>'+
+      '</div>'+
+      '<div class="facts">'+
+        '<div class="fact"><b>۱۶ کلاس</b><span>در سه شاخه</span></div>'+
+        '<div class="fact"><b>۲۰ منطقه</b><span>تا سطح ۱۰۰</span></div>'+
+        '<div class="fact"><b>۵۰۰ فضا</b><span>سقف کوله</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="auth-panel">'+
+      '<h2>'+(login?"ورود به حساب":"ساخت حساب جدید")+'</h2>'+
+      '<p class="sub">'+(login?"نام کاربری و رمز صحیح خود را وارد کن.":"نام مشابه حساب مالک یا نام تکراری پذیرفته نمی‌شود.")+'</p>'+
+      '<div class="tabs">'+
+        '<button class="tab '+(login?"active":"")+'" data-act="auth-mode" data-a="login">ورود</button>'+
+        '<button class="tab '+(!login?"active":"")+'" data-act="auth-mode" data-a="register">ثبت‌نام</button>'+
+      '</div>'+
+      '<div class="field"><label>نام کاربری</label><div class="input-wrap"><span class="input-icon">♙</span>'+
+        '<input id="authUsername" type="text" maxlength="18" autocomplete="username" placeholder="username"></div></div>'+
+      '<div class="field"><label>رمز عبور</label><div class="input-wrap"><span class="input-icon">◆</span>'+
+        '<input id="authPassword" type="password" maxlength="128" autocomplete="'+(login?"current-password":"new-password")+'" placeholder="حداقل ۱۰ نویسه"></div></div>'+
+      (login?"":(
+        '<div class="field"><label>تکرار رمز عبور</label><div class="input-wrap"><span class="input-icon">◆</span>'+
+          '<input id="authPasswordRepeat" type="password" maxlength="128" autocomplete="new-password" placeholder="تکرار رمز"></div></div>'+
+        '<div class="field"><label>کلاس شروع</label><div class="input-wrap"><span class="input-icon">⚔</span>'+
+          '<select id="authClass">'+classOptions("warrior")+'</select></div></div>'
+      ))+
+      '<button class="primary-btn" data-act="'+(login?"login":"register")+'">'+(login?"ورود به بازی":"ساخت حساب و شروع")+'</button>'+
+      '<div class="owner-card">'+
+        '<h3>👑 ورود مالک</h3>'+
+        '<p>ورود ویژه مالک با نام کاربری و رمز مخصوص. انتقال جَم فقط از داخل همین حساب امکان‌پذیر است.</p>'+
+        '<div class="field"><div class="input-wrap"><span class="input-icon">♛</span>'+
+          '<input id="ownerUsername" type="text" autocomplete="username" placeholder="نام کاربری مالک"></div></div>'+
+        '<div class="field"><div class="input-wrap"><span class="input-icon">◆</span>'+
+          '<input id="ownerPassword" type="password" autocomplete="current-password" placeholder="رمز مالک"></div></div>'+
+        '<button class="owner-btn" data-act="owner-login">ورود به حساب مالک</button>'+
+      '</div>'+
+      '<button class="reset-link" data-act="reset">'+
+        (resetArmed?"برای تأیید پاک کردن همه اطلاعات، دوباره بزن":"پاک کردن اطلاعات و بازگردانی نسخه آزمایشی")+
+      '</button>'+
+    '</div>'+
+  '</section>';
+}
+
+function validateUsername(username){
+  var clean=String(username||"").normalize("NFKC").trim();
+  if(!/^[A-Za-z0-9_]{3,18}$/.test(clean)){
+    return{ok:false,error:"نام کاربری باید ۳ تا ۱۸ حرف انگلیسی، رقم یا زیرخط باشد."};
+  }
+  if(/^[0-9_]+$/.test(clean)){
+    return{ok:false,error:"نام کاربری باید حداقل یک حرف انگلیسی داشته باشد."};
+  }
+  return{ok:true,username:clean,key:usernameKey(clean)};
+}
+
+function validatePassword(password,username){
+  var clean=String(password||"");
+  if(clean.length<10||clean.length>128)return "رمز باید بین ۱۰ تا ۱۲۸ نویسه باشد.";
+  if(!/[A-Za-z]/.test(clean)||!/[0-9]/.test(clean))return "رمز باید حداقل یک حرف انگلیسی و یک رقم داشته باشد.";
+  if(usernameKey(clean).indexOf(usernameKey(username))!==-1)return "رمز نباید شامل نام کاربری باشد.";
+  return "";
+}
+
+function register(){
+  var username=inputValue("authUsername");
+  var password=inputValue("authPassword");
+  var repeat=inputValue("authPasswordRepeat");
+  var classId=inputValue("authClass")||"warrior";
+  var check=validateUsername(username);
+
+  if(!check.ok){showToast(check.error,"error");return;}
+  if(check.key===usernameKey(OWNER_USERNAME)){
+    showToast("نام YS3615 و نام‌های مشابه آن رزرو شده است.","error");return;
+  }
+  if(state.users.some(function(user){return user.usernameKey===check.key;})){
+    showToast("این نام کاربری یا شکل مشابه آن قبلاً ثبت شده است.","error");return;
+  }
+  var passwordError=validatePassword(password,check.username);
+  if(passwordError){showToast(passwordError,"error");return;}
+  if(password!==repeat){showToast("تکرار رمز با رمز اصلی یکسان نیست.","error");return;}
+  if(!CLASSES[classId])classId="warrior";
+
+  var id="user_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+  var user=createHero(id,check.username,passwordHash(check.username,password),false,classId);
+  state.users.push(user);
+  state.sessionUserId=id;
+  currentPage="home";
+  overlay=null;
+  saveState();
+  render();
+  showToast("حساب ساخته شد. کوله اولیه: ۵۰ فضا.");
+}
+
+function login(username,password,ownerOnly){
+  var user=state.users.find(function(item){return item.usernameKey===usernameKey(username);});
+  if(!user){showToast("نام کاربری یا رمز اشتباه است.","error");return;}
+  if(ownerOnly&&!user.isOwner){
+    showToast("این حساب مالک نیست. از بخش ورود عادی استفاده کن.","error");return;
+  }
+  if(Number(user.lockedUntil||0)>Date.now()){
+    var minutes=Math.ceil((user.lockedUntil-Date.now())/60000);
+    showToast("حساب قفل است. "+faNumber(minutes)+" دقیقه صبر کن.","error");return;
+  }
+  if(user.passHash!==passwordHash(user.username,password)){
+    user.failedAttempts=Number(user.failedAttempts||0)+1;
+    if(user.failedAttempts>=5){
+      user.failedAttempts=0;
+      user.lockedUntil=Date.now()+15*60*1000;
+      saveState();
+      showToast("پنج رمز اشتباه؛ حساب ۱۵ دقیقه قفل شد.","error");return;
+    }
+    saveState();
+    showToast("رمز اشتباه است. "+faNumber(5-user.failedAttempts)+" تلاش باقی مانده.","error");
+    return;
+  }
+  user.failedAttempts=0;
+  user.lockedUntil=0;
+  state.sessionUserId=user.id;
+  currentPage="home";
+  overlay=null;
+  resetArmed=false;
+  saveState();
+  render();
+  showToast("خوش آمدی، "+user.username+".");
+}
+
+function logout(){
+  state.sessionUserId=null;
+  currentPage="home";
+  overlay=null;
+  authMode="login";
+  resetArmed=false;
+  saveState();
+  render();
+}
+
+function resetGame(){
+  if(!resetArmed){
+    resetArmed=true;
+    render();
+    showToast("برای تأیید، دوباره دکمه بازنشانی را بزن.","error");
+    return;
+  }
+  resetArmed=false;
+  try{
+    localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(OLD_SAVE_KEY);
+  }catch(error){}
+  state=blankState();
+  currentPage="home";
+  overlay=null;
+  authMode="login";
+  saveState();
+  render();
+  showToast("همه اطلاعات آزمایشی پاک شد.");
+}
+
+function navItems(user){
+  var items=[
+    ["home","⌂","خانه"],
+    ["map","🗺","کمپین"],
+    ["city","🏛","شهر مرکزی"],
+    ["craft","🔨","کارگاه"],
+    ["bag","🎒","کوله"],
+    ["shop","💠","فروشگاه جَم"]
+  ];
+  if(user.isOwner)items.push(["transfer","⇄","انتقال جَم"]);
+  items.push(["history","☷","تراکنش‌ها"]);
+  items.push(["profile","♙","حساب"]);
+  return items;
+}
+
+function renderTopbar(user){
+  var cls=CLASSES[user.classId];
+  return '<header class="topbar">'+
+    '<div class="top-brand"><div class="mark">◈</div><div><b>افسانه صد دروازه</b>'+
+      '<span>'+cls.icon+" "+escapeHtml(cls.name)+' • سطح '+faNumber(user.level)+'</span></div></div>'+
+    '<div class="wallets">'+
+      '<div class="chip"><div>🪙</div><div><span>سکه</span><b>'+faNumber(user.gold)+'</b></div></div>'+
+      '<div class="chip gem"><div>💠</div><div><span>جَم</span><b>'+(user.isOwner?"∞":faNumber(user.gems))+'</b></div></div>'+
+      '<div class="chip"><div>⚡</div><div><span>انرژی</span><b>'+faNumber(user.energy)+'/'+faNumber(user.maxEnergy)+'</b></div></div>'+
+      '<div class="chip"><div>🎒</div><div><span>کوله</span><b>'+faNumber(bagUsed(user))+'/'+faNumber(bagCapacity(user))+'</b></div></div>'+
+      '<div class="chip"><div>'+(user.isOwner?"♛":"♙")+'</div><div><span>'+(user.isOwner?"مالک":"بازیکن")+'</span><b>'+escapeHtml(user.username)+'</b></div></div>'+
+    '</div>'+
+  '</header>';
+}
+
+function navButtons(user){
+  return navItems(user).map(function(item){
+    var active=currentPage===item[0]&&!user.battle&&!overlay;
+    return '<button class="nav '+(active?"active":"")+'" data-act="go" data-a="'+item[0]+'" title="'+item[2]+'">'+
+      '<i>'+item[1]+'</i><span>'+item[2]+'</span></button>';
+  }).join("");
+}
+
+function renderSidebar(user){
+  return '<aside class="sidebar">'+navButtons(user)+
+    '<div class="side-note"><b>قانون جَم:</b><br>فقط مالک جَم می‌فرستد.<br>هر ۱ جَم = ۵٬۰۰۰ سکه.<br>سکه به جَم تبدیل نمی‌شود.</div>'+
+  '</aside>';
+}
+
+function renderMobileNav(user){
+  return '<nav class="mobile-nav">'+navButtons(user)+'</nav>';
+}
+
+function renderApp(user){
+  var body;
+  if(user.battle)body=renderBattle(user);
+  else if(overlay==="coin-shop")body=renderCoinShop(user);
+  else if(overlay==="daily")body=renderDaily(user);
+  else if(currentPage==="map")body=renderMap(user);
+  else if(currentPage==="city")body=renderCity(user);
+  else if(currentPage==="craft")body=renderCraft(user);
+  else if(currentPage==="bag")body=renderBag(user);
+  else if(currentPage==="shop")body=renderGemShop(user);
+  else if(currentPage==="transfer")body=user.isOwner?renderTransfer(user):renderHome(user);
+  else if(currentPage==="history")body=renderHistory(user);
+  else if(currentPage==="profile")body=renderProfile(user);
+  else body=renderHome(user);
+
+  return '<div class="shell">'+renderTopbar(user)+
+    '<div class="layout">'+renderSidebar(user)+'<section class="content">'+body+'</section></div>'+
+  '</div>'+renderMobileNav(user);
+}
+
+function renderHome(user){
+  var cls=CLASSES[user.classId];
+  var tier=tierOf(user);
+  var maximumHp=maxHp(user);
+  var xpPercent=Math.min(100,Math.round(user.xp/Math.max(1,xpFor(user.level))*100));
+  var hpPercent=Math.round(user.hp/maximumHp*100);
+  var dailyDone=user.lastDaily===localDayKey();
+
+  return pageHead(
+    "تالار قهرمان",
+    "خانه: "+escapeHtml(cls.home)+" — "+escapeHtml(ERA_NAMES[tier]),
+    user.isOwner?'<span class="pill warn">👑 دسترسی مالک</span>':'<span class="pill">● ذخیره خودکار</span>'
+  )+
+  '<div class="hero-card"><div>'+
+      '<span class="eyebrow">'+cls.icon+" "+escapeHtml(cls.name)+' — شاخه '+escapeHtml(cls.group)+'</span>'+
+      '<h3>درود، '+escapeHtml(user.username)+'</h3>'+
+      '<p>مهارت: «'+escapeHtml(cls.skill)+'» — '+escapeHtml(cls.skillDesc)+'. تجربه و سکه فقط از نبرد در کمپین و آرنا به دست می‌آید.</p>'+
+      '<div class="actions">'+
+        '<button class="secondary purple" data-act="go" data-a="map">🗺 ورود به کمپین</button>'+
+        '<button class="secondary gold" data-act="daily" '+(dailyDone?"disabled":"")+'>🎁 '+(dailyDone?"جایزه امروز گرفته شد":"جایزه روزانه")+'</button>'+
+        '<button class="secondary" data-act="rest">🛏 استراحت کامل</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="gate-art"><span>'+(user.perks.goldSkin?"👑":cls.icon)+'</span></div>'+
+  '</div>'+
+  '<div class="stats">'+
+    statCard("LV","سطح",faNumber(user.level)+" / "+faNumber(MAX_LEVEL),xpPercent,"")+
+    statCard("❤","جان",faNumber(Math.max(0,user.hp))+" / "+faNumber(maximumHp),hpPercent,"hp")+
+    statCard("⚔","حمله",faNumber(attackOf(user)),null,"")+
+    statCard("🛡","دفاع",faNumber(defenceOf(user)),null,"")+
+  '</div>'+
+  '<h3 style="margin:20px 4px 10px">میدان دهکده</h3>'+
+  '<div class="tiles">'+
+    tile("overlay","🏪","coin-shop","فروشگاه دهکده","خرید با سکه")+
+    tile("overlay","📜","daily","تابلوی مأموریت","یک جایزه در هر روز")+
+    tile("go","🗺","map","دروازه سفر","ورود به مناطق کمپین")+
+    tile("go","🔨","craft","کارگاه","ساخت و ارتقای تجهیزات")+
+    tile("go","🎒","bag","کوله","ظرفیت "+faNumber(bagUsed(user))+" از "+faNumber(bagCapacity(user)))+
+    tile("go","🏛","city","شهر مرکزی","دروازه و تالار ارتقا")+
+    tile("go","💠","shop","فروشگاه جَم","خرج کردن جَم‌های دریافتی")+
+  '</div>'+
+  '<div class="two-col">'+
+    '<div class="panel"><h3>انبار کوله</h3><div class="rows">'+
+      infoRow("فضای کوله",faNumber(bagUsed(user))+" / "+faNumber(bagCapacity(user)))+
+      infoRow("معجون",faNumber(user.inventory.potions))+
+      infoRow("بمب",faNumber(user.inventory.bombs))+
+      infoRow("کریستال",faNumber(user.inventory.crystals))+
+      infoRow("آهن",faNumber(user.inventory.iron))+
+      infoRow("گیاه",faNumber(user.inventory.herb))+
+      infoRow("مجوز تغییر کلاس",faNumber(user.inventory.reclass))+
+    '</div></div>'+
+    '<div class="panel"><h3>اقتصاد حساب</h3><div class="rows">'+
+      infoRow("موجودی جَم",user.isOwner?"∞":faNumber(user.gems))+
+      infoRow("منبع دریافت جَم",user.isOwner?"حساب مالک":"فقط انتقال از مالک")+
+      infoRow("ارزش هر جَم","۵٬۰۰۰ سکه")+
+      infoRow("تبدیل سکه به جَم","غیرفعال")+
+      infoRow("مناطق پاک‌شده",faNumber(user.campaign)+" / ۲۰")+
+      infoRow("گذرنامه شهر",faNumber(user.gates)+" / ۱۱")+
+    '</div></div>'+
+  '</div>';
+}
+
+function rest(){
+  var user=currentUser();
+  if(!user)return;
+  fullHeal(user);
+  user.energy=user.maxEnergy;
+  user.energyAt=Date.now();
+  saveState();
+  render();
+  showToast("جان و انرژی کاملاً پر شد.");
+}
+
+function claimDaily(){
+  var user=currentUser();
+  if(!user)return;
+  var today=localDayKey();
+  if(user.lastDaily===today){showToast("جایزه امروز را قبلاً گرفته‌ای.","error");return;}
+  user.lastDaily=today;
+  user.gold+=1500;
+  var added=addItem(user,"potions",2);
+  user.energy=user.maxEnergy;
+  user.energyAt=Date.now();
+  saveState();
+  render();
+  showToast("جایزه روزانه: ۱٬۵۰۰ سکه، "+faNumber(added)+" معجون و انرژی کامل."+(added<2?" کوله پر بود.":""));
+}
+
+function addXp(user,amount){
+  if(user.level>=MAX_LEVEL){user.xp=0;return;}
+  user.xp+=Math.max(0,Math.floor(amount));
+  while(user.xp>=xpFor(user.level)&&user.level<MAX_LEVEL){
+    user.xp-=xpFor(user.level);
+    user.level+=1;
+    if(user.level%5===0)user.maxEnergy=Math.min(60,user.maxEnergy+1);
+    fullHeal(user);
+    user.energy=user.maxEnergy;
+    user.energyAt=Date.now();
+  }
+  if(user.level>=MAX_LEVEL)user.xp=0;
+}
+
+function renderDaily(user){
+  var done=user.lastDaily===localDayKey();
+  return pageHead("تابلوی مأموریت روزانه","جایزه فقط یک‌بار در هر روز قابل دریافت است.",
+    '<button class="pill" data-act="go" data-a="home">بازگشت</button>')+
+  '<div class="panel">'+
+    '<h3>'+(done?"جایزه امروز دریافت شده است ✓":"جایزه امروز آماده است")+'</h3>'+
+    '<p>پاداش: ۱٬۵۰۰ سکه، ۲ معجون و پر شدن کامل انرژی. این پاداش هیچ جَمی ندارد.</p>'+
+    '<div class="rows"><button class="secondary gold" data-act="daily" '+(done?"disabled":"")+'>'+
+      (done?"دریافت‌شده":"دریافت جایزه روزانه")+'</button></div>'+
+  '</div>';
+}
+
+function renderCoinShop(user){
+  return pageHead("فروشگاه دهکده","خرید با سکه. موجودی: "+faNumber(user.gold)+" 🪙 • فضای خالی کوله: "+faNumber(bagFree(user)),
+    '<button class="pill" data-act="go" data-a="home">بازگشت</button>')+
+  '<div class="shop-grid">'+
+    COIN_ITEMS.map(function(item){
+      return '<article class="shop-item">'+
+        '<div class="shop-top"><div class="item-icon">'+item.icon+'</div><div class="price coin">'+faNumber(item.price)+' 🪙</div></div>'+
+        '<h3>'+escapeHtml(item.name)+'</h3><p>'+escapeHtml(item.desc)+'</p>'+
+        '<button class="shop-btn coin" data-act="buy-coin" data-a="'+item.key+'">خرید</button>'+
+      '</article>';
+    }).join("")+
+  '</div>';
+}
+
+function buyCoinItem(key){
+  var user=currentUser();
+  if(!user)return;
+  var item=COIN_ITEMS.find(function(entry){return entry.key===key;});
+  if(!item)return;
+  if(bagFree(user)<1){showToast("کوله پر است. اول کوله را ارتقا بده یا مواد را مصرف کن.","error");return;}
+  if(!user.isOwner&&user.gold<item.price){showToast("سکه کافی نداری.","error");return;}
+  if(!user.isOwner)user.gold-=item.price;
+  addItem(user,item.field,1);
+  saveState();
+  render();
+  showToast(item.name+" خریداری شد.");
+}
+
+function renderMap(user){
+  return pageHead("کمپین صد دروازه","مناطق پاک‌شده: "+faNumber(user.campaign)+" از ۲۰",'<span class="pill">پیشروی ترتیبی</span>')+
+  '<div class="tiles">'+
+    REGIONS.map(function(name,index){
+      var cleared=index<user.campaign;
+      var locked=index>user.campaign;
+      var badge=cleared?'<span class="badge done">✓ پاک</span>':(locked?'<span class="badge">قفل</span>':'<span class="badge hot">فعال</span>');
+      return '<button class="tile" '+(locked?"disabled":'data-act="enter-region" data-a="'+index+'"')+'>'+badge+
+        '<i>'+REGION_ICONS[index]+'</i><b>'+escapeHtml(name)+'</b>'+
+        '<small>سطح '+faNumber(index*5+1)+'+ • باس: '+escapeHtml(BOSSES[index])+'</small>'+
+      '</button>';
+    }).join("")+
+  '</div>';
+}
+
+function enterRegion(regionIndex){
+  var user=currentUser();
+  if(!user)return;
+  if(!isFinite(regionIndex)||regionIndex<0||regionIndex>=REGIONS.length){showToast("منطقه نامعتبر است.","error");return;}
+  if(regionIndex>user.campaign){showToast("ابتدا باید منطقه قبلی را پاک کنی.","error");return;}
+  if(user.energy<1){showToast("برای ورود به منطقه حداقل ۱ انرژی لازم است.","error");return;}
+  user.energy-=1;
+  user.energyAt=Date.now();
+  startBattle(user,regionIndex,0,null);
+}
+
+function startBattle(user,regionIndex,stage,special){
+  if(user.hp<=0)fullHeal(user);
+  var isBoss=stage>=STAGES_PER_REGION;
+  var foe=createMonster(regionIndex,stage,isBoss);
+  if(special==="gate"){
+    foe.maxHp=Math.round(foe.maxHp*1.3);
+    foe.hp=foe.maxHp;
+    foe.attack=Math.round(foe.attack*1.2);
+  }
+  user.battle={
+    region:regionIndex,stage:stage,foe:foe,
+    playerHp:user.hp,playerMaxHp:maxHp(user),
+    defending:false,attackBuff:0,foeStunned:false,special:special||null,
+    log:[(special==="gate"?"آزمون دروازه":"نبرد")+" با "+foe.name+" آغاز شد."]
+  };
+  saveState();
+  render();
+}
+
+function renderBattle(user){
+  var battle=user.battle;
+  var foe=battle.foe;
+  var cls=CLASSES[user.classId];
+  var playerPercent=Math.max(0,Math.round(battle.playerHp/battle.playerMaxHp*100));
+  var foePercent=Math.max(0,Math.round(foe.hp/foe.maxHp*100));
+  var label=battle.special==="gate"?"آزمون دروازه"
+    :(battle.special==="arena"?"نبرد آرنا"
+    :(battle.stage>=STAGES_PER_REGION?"نبرد باس":"مرحله "+faNumber(battle.stage+1)+" از "+faNumber(STAGES_PER_REGION+1)));
+
+  return pageHead(battle.special==="arena"?"آرنا":REGIONS[battle.region],label,
+    '<span class="pill '+(foe.isBoss?"warn":"")+'">'+(foe.isBoss?"☠ باس":"⚔ نبرد")+'</span>')+
+  '<div class="battle">'+
+    '<div class="battle-stage">'+
+      '<div class="combatant"><div class="sprite">'+(user.perks.goldSkin?"👑":cls.icon)+'</div>'+
+        '<b>'+escapeHtml(user.username)+'</b><small>سطح '+faNumber(user.level)+'</small>'+
+        '<div class="hpbar me"><i style="width:'+playerPercent+'%"></i></div>'+
+        '<small>'+faNumber(Math.max(0,battle.playerHp))+' / '+faNumber(battle.playerMaxHp)+'</small></div>'+
+      '<div class="vs">VS</div>'+
+      '<div class="combatant"><div class="sprite foe">'+(foe.isBoss?"🐲":"👹")+'</div>'+
+        '<b>'+escapeHtml(foe.name)+'</b><small>سطح '+faNumber(foe.level)+'</small>'+
+        '<div class="hpbar foe"><i style="width:'+foePercent+'%"></i></div>'+
+        '<small>'+faNumber(Math.max(0,foe.hp))+' / '+faNumber(foe.maxHp)+'</small></div>'+
+    '</div>'+
+    '<div class="battle-log">'+battle.log.slice(-8).map(function(m){return '<div>'+escapeHtml(m)+'</div>';}).join("")+'</div>'+
+    '<div class="battle-actions">'+
+      '<button class="action-btn attack" data-act="battle" data-a="attack"><b>حمله</b><small>ضربه عادی</small></button>'+
+      '<button class="action-btn skill" data-act="battle" data-a="skill" '+(user.energy<3?"disabled":"")+'><b>'+escapeHtml(cls.skill)+'</b><small>۳ انرژی</small></button>'+
+      '<button class="action-btn" data-act="battle" data-a="defend"><b>دفاع</b><small>کاهش آسیب</small></button>'+
+      '<button class="action-btn" data-act="battle" data-a="potion" '+(user.inventory.potions<1?"disabled":"")+'><b>معجون</b><small>'+faNumber(user.inventory.potions)+' عدد</small></button>'+
+      '<button class="action-btn" data-act="battle" data-a="bomb" '+(user.inventory.bombs<1?"disabled":"")+'><b>بمب</b><small>'+faNumber(user.inventory.bombs)+' عدد</small></button>'+
+      '<button class="action-btn flee" data-act="battle" data-a="flee" '+(foe.isBoss||battle.special==="gate"?"disabled":"")+'><b>فرار</b><small>عقب‌نشینی</small></button>'+
+    '</div>'+
+  '</div>';
+}
+
+function battleLog(battle,message){
+  battle.log.push(message);
+  battle.log=battle.log.slice(-20);
+}
+
+function rollDamage(attack,defence){
+  var base=Math.max(1,attack-Math.floor(defence*.55));
+  return Math.max(1,Math.round(base*(.82+Math.random()*.36)));
+}
+
+function useSkill(user,battle){
+  var cls=CLASSES[user.classId];
+  var foe=battle.foe;
+  var kind=cls.kind;
+  var power=attackOf(user)+battle.attackBuff;
+
+  if(kind==="stun"){
+    var stunDamage=rollDamage(power+user.level*2,foe.defence);
+    foe.hp-=stunDamage;
+    battle.foeStunned=true;
+    battleLog(battle,cls.skill+": "+faNumber(stunDamage)+" آسیب و دشمن گیج شد.");
+    return;
+  }
+  if(kind==="heal"){
+    var healing=Math.round(battle.playerMaxHp*.33);
+    battle.playerHp=Math.min(battle.playerMaxHp,battle.playerHp+healing);
+    battleLog(battle,cls.skill+": "+faNumber(healing)+" جان بازیابی شد.");
+    return;
+  }
+  if(kind==="buff"){
+    var buff=Math.max(5,Math.round(attackOf(user)*.18));
+    battle.attackBuff+=buff;
+    battleLog(battle,cls.skill+": حمله تا پایان نبرد "+faNumber(buff)+" واحد بیشتر شد.");
+    return;
+  }
+  if(kind==="multi"){
+    var first=rollDamage(power,foe.defence);
+    var second=rollDamage(power,foe.defence);
+    foe.hp-=first+second;
+    battleLog(battle,cls.skill+": "+faNumber(first+second)+" آسیب در دو ضربه.");
+    return;
+  }
+  if(kind==="drain"){
+    var drainDamage=rollDamage(Math.round(power*1.55),foe.defence);
+    foe.hp-=drainDamage;
+    var drainHeal=Math.round(drainDamage*.38);
+    battle.playerHp=Math.min(battle.playerMaxHp,battle.playerHp+drainHeal);
+    battleLog(battle,cls.skill+": "+faNumber(drainDamage)+" آسیب و "+faNumber(drainHeal)+" شفا.");
+    return;
+  }
+  if(kind==="summon"){
+    var summonDamage=rollDamage(Math.round(power*1.75),foe.defence);
+    foe.hp-=summonDamage;
+    battleLog(battle,cls.skill+": همراه تو "+faNumber(summonDamage)+" آسیب زد.");
+    return;
+  }
+  var damage=rollDamage(Math.round(power*1.65),foe.defence);
+  foe.hp-=damage;
+  battleLog(battle,cls.skill+": "+faNumber(damage)+" آسیب.");
+}
+
+function battleAction(action){
+  var user=currentUser();
+  if(!user||!user.battle)return;
+  var battle=user.battle;
+  var foe=battle.foe;
+  battle.defending=false;
+  tgHaptic("light");
+
+  if(action==="attack"){
+    var damage=rollDamage(attackOf(user)+battle.attackBuff,foe.defence);
+    foe.hp-=damage;
+    battleLog(battle,"تو "+faNumber(damage)+" آسیب زدی.");
+  }else if(action==="skill"){
+    if(user.energy<3){showToast("انرژی کافی برای مهارت نداری.","error");return;}
+    user.energy-=3;
+    user.energyAt=Date.now();
+    useSkill(user,battle);
+  }else if(action==="defend"){
+    battle.defending=true;
+    battleLog(battle,"حالت دفاعی گرفتی.");
+  }else if(action==="potion"){
+    if(user.inventory.potions<1){showToast("معجون نداری.","error");return;}
+    user.inventory.potions-=1;
+    var healAmount=Math.round(battle.playerMaxHp*.4);
+    battle.playerHp=Math.min(battle.playerMaxHp,battle.playerHp+healAmount);
+    battleLog(battle,"معجون نوشیدی: "+faNumber(healAmount)+" جان بازیابی شد.");
+  }else if(action==="bomb"){
+    if(user.inventory.bombs<1){showToast("بمب نداری.","error");return;}
+    user.inventory.bombs-=1;
+    var bombDamage=Math.round(70+user.level*8+user.weapon*10);
+    foe.hp-=bombDamage;
+    battleLog(battle,"بمب "+faNumber(bombDamage)+" آسیب زد.");
+  }else if(action==="flee"){
+    if(foe.isBoss||battle.special==="gate"){showToast("از این نبرد نمی‌توان فرار کرد.","error");return;}
+    user.hp=Math.max(1,battle.playerHp);
+    user.battle=null;
+    saveState();
+    render();
+    showToast("از نبرد عقب‌نشینی کردی.");
+    return;
+  }else{
+    return;
+  }
+
+  if(foe.hp<=0){winBattle(user);return;}
+  enemyTurn(user);
+}
+
+function enemyTurn(user){
+  var battle=user.battle;
+  var foe=battle.foe;
+
+  if(battle.foeStunned){
+    battle.foeStunned=false;
+    battleLog(battle,foe.name+" گیج بود و نوبتش را از دست داد.");
+    user.hp=Math.max(1,battle.playerHp);
+    saveState();
+    render();
+    return;
+  }
+
+  var defence=defenceOf(user);
+  if(battle.defending)defence+=Math.round(defenceOf(user)*1.3);
+  var damage=rollDamage(foe.attack,defence);
+  if(battle.defending)damage=Math.max(1,Math.round(damage*.45));
+
+  battle.playerHp-=damage;
+  battleLog(battle,foe.name+" "+faNumber(damage)+" آسیب زد.");
+
+  if(battle.playerHp<=0){loseBattle(user);return;}
+  user.hp=Math.max(1,battle.playerHp);
+  saveState();
+  render();
+}
+
+function winBattle(user){
+  var battle=user.battle;
+  var foe=battle.foe;
+
+  user.hp=Math.max(1,battle.playerHp);
+  user.gold+=foe.gold;
+  addXp(user,foe.xp);
+
+  var dropped=0;
+  if(Math.random()<.35)dropped+=addItem(user,"crystals",1);
+  if(Math.random()<.45)dropped+=addItem(user,"herb",1);
+  if(Math.random()<.4)dropped+=addItem(user,"iron",1);
+  var dropNote=dropped>0?" غنیمت: "+faNumber(dropped)+" ماده.":"";
+
+  if(battle.special==="gate"){
+    user.gates=Math.min(11,user.gates+1);
+    user.battle=null;
+    saveState();
+    render();
+    showToast("آزمون دروازه را بردی و گذرنامه جدید باز شد."+dropNote);
+    return;
+  }
+  if(battle.special==="arena"){
+    user.battle=null;
+    saveState();
+    render();
+    showToast("پیروزی در آرنا: "+faNumber(foe.gold)+" سکه و "+faNumber(foe.xp)+" تجربه."+dropNote);
+    return;
+  }
+  if(battle.stage>=STAGES_PER_REGION){
+    if(user.campaign===battle.region)user.campaign=Math.min(20,user.campaign+1);
+    user.battle=null;
+    saveState();
+    render();
+    showToast("باس شکست خورد و منطقه پاک شد."+dropNote);
+    return;
+  }
+
+  var region=battle.region;
+  var nextStage=battle.stage+1;
+  user.battle=null;
+  saveState();
+  startBattle(user,region,nextStage,null);
+  showToast("دشمن شکست خورد. مرحله بعد آغاز شد."+dropNote);
+}
+
+function loseBattle(user){
+  user.hp=1;
+  user.gold=Math.max(0,Math.floor(user.gold*.9));
+  user.battle=null;
+  saveState();
+  render();
+  showToast("شکست خوردی و ۱۰٪ سکه از دست رفت.","error");
+}
+
+function renderCity(user){
+  var tier=tierOf(user);
+  var neededLevel=user.gates*10;
+  return pageHead("شهر مرکزی","گذرنامه‌ها: "+faNumber(user.gates)+" از ۱۱ • دوره: "+escapeHtml(ERA_NAMES[tier]),'<span class="pill">تالار ارتقا</span>')+
+  '<div class="tiles">'+
+    '<button class="tile" data-act="gate-trial"><i>🚪</i><b>آزمون دروازه</b><small>'+
+      (user.gates>10?"همه دروازه‌ها باز است":"نیاز: سطح "+faNumber(neededLevel)+" و "+faNumber(3+user.gates)+" انرژی")+'</small></button>'+
+    '<button class="tile" data-act="evolve"><i>🌟</i><b>ارتقای کلاس</b><small>افزایش دائمی آمار • هزینه '+faNumber(2+tier)+' انرژی</small></button>'+
+    '<button class="tile" data-act="arena"><i>🏟</i><b>آرنا</b><small>نبرد رقابتی • هزینه ۲ انرژی</small></button>'+
+    '<button class="tile" data-act="overlay" data-a="coin-shop"><i>🏪</i><b>بازار بزرگ</b><small>خرید اقلام با سکه</small></button>'+
+    '<button class="tile" data-act="go" data-a="bag"><i>🎒</i><b>کوله‌دوزی</b><small>ارتقای فضای کوله</small></button>'+
+  '</div>';
+}
+
+function gateTrial(){
+  var user=currentUser();
+  if(!user)return;
+  if(user.gates>10){showToast("همه گذرنامه‌ها باز شده است.");return;}
+  var neededLevel=user.gates*10;
+  var energyCost=3+user.gates;
+  if(user.level<neededLevel){showToast("برای این دروازه سطح "+faNumber(neededLevel)+" لازم است.","error");return;}
+  if(user.energy<energyCost){showToast("انرژی کافی نداری. نیاز: "+faNumber(energyCost),"error");return;}
+  user.energy-=energyCost;
+  user.energyAt=Date.now();
+  startBattle(user,Math.min(19,user.gates*2),STAGES_PER_REGION,"gate");
+}
+
+function evolve(){
+  var user=currentUser();
+  if(!user)return;
+  var tier=tierOf(user);
+  if(user.gates<=tier){showToast("ابتدا گذرنامه این دوره را باز کن.","error");return;}
+  var energyCost=2+tier;
+  if(user.energy<energyCost){showToast("انرژی کافی نداری. نیاز: "+faNumber(energyCost),"error");return;}
+  user.energy-=energyCost;
+  user.energyAt=Date.now();
+  user.statBonus+=2+tier;
+  fullHeal(user);
+  saveState();
+  render();
+  showToast("کلاس ارتقا یافت: آمار دائمی +"+faNumber(2+tier)+".");
+}
+
+function enterArena(){
+  var user=currentUser();
+  if(!user)return;
+  if(user.energy<2){showToast("برای آرنا ۲ انرژی لازم است.","error");return;}
+  user.energy-=2;
+  user.energyAt=Date.now();
+  startBattle(user,Math.min(19,Math.floor(user.level/5)),0,"arena");
+}
+
+function upgradeCost(level){
+  return{gold:Math.round(180+level*95),material:Math.ceil(level/2)};
+}
+
+function craftCost(user,type){
+  var discounted=(type==="potion"&&user.classId==="alchemist")||(type==="bomb"&&user.classId==="blacksmith");
+  return{gold:discounted?80:240,discounted:discounted};
+}
+
+function craftCard(key,icon,title,description,gold){
+  return '<article class="shop-item">'+
+    '<div class="shop-top"><div class="item-icon">'+icon+'</div><div class="price coin">'+faNumber(gold)+' 🪙</div></div>'+
+    '<h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(description)+'</p>'+
+    '<button class="shop-btn coin" data-act="craft" data-a="'+key+'">انجام</button>'+
+  '</article>';
+}
+
+function renderCraft(user){
+  var cls=CLASSES[user.classId];
+  var weaponCost=upgradeCost(user.weapon);
+  var armorCost=upgradeCost(user.armor);
+  var potionCost=craftCost(user,"potion");
+  var bombCost=craftCost(user,"bomb");
+
+  return pageHead("کارگاه و ساخت‌وساز",
+    cls.group==="سازنده"?"حرفه تو: "+escapeHtml(cls.craft)+"؛ ساخت تخصصی ارزان‌تر است.":"کلاس تو سازنده نیست؛ ساخت با هزینه سفارش انجام می‌شود.",
+    '<span class="pill '+(cls.group==="سازنده"?"":"warn")+'">'+(cls.group==="سازنده"?"سازنده فعال":"سفارش ساخت")+'</span>')+
+  '<div class="shop-grid">'+
+    craftCard("weapon","⚔","ارتقای سلاح؛ سطح "+faNumber(user.weapon),"نیاز: "+faNumber(weaponCost.material)+" آهن. حمله را بالا می‌برد.",weaponCost.gold)+
+    craftCard("armor","🛡","ارتقای زره؛ سطح "+faNumber(user.armor),"نیاز: "+faNumber(armorCost.material)+" آهن. جان و دفاع را بالا می‌برد.",armorCost.gold)+
+    craftCard("potion","🧪","ساخت معجون","موجودی: "+faNumber(user.inventory.potions)+(potionCost.discounted?" • تخفیف کیمیاگر":""),potionCost.gold)+
+    craftCard("bomb","💣","ساخت بمب","موجودی: "+faNumber(user.inventory.bombs)+(bombCost.discounted?" • تخفیف آهنگر":""),bombCost.gold)+
+  '</div>'+
+  '<div class="two-col">'+
+    '<div class="panel"><h3>انبار مواد</h3><div class="rows">'+
+      infoRow("فضای خالی کوله",faNumber(bagFree(user)))+
+      infoRow("آهن",faNumber(user.inventory.iron))+
+      infoRow("گیاه",faNumber(user.inventory.herb))+
+      infoRow("کریستال",faNumber(user.inventory.crystals))+
+    '</div></div>'+
+    '<div class="panel"><h3>گردآوری مواد</h3><p>هر بار گردآوری، ۱ انرژی مصرف می‌کند و مواد فقط تا سقف کوله ذخیره می‌شود.</p><div class="rows">'+
+      '<button class="secondary" data-act="gather" data-a="mine">⛏ معدن آهن</button>'+
+      '<button class="secondary" data-act="gather" data-a="herb">🌿 باغ گیاه</button>'+
+    '</div></div>'+
+  '</div>';
+}
+
+function craft(key){
+  var user=currentUser();
+  if(!user)return;
+
+  if(key==="weapon"||key==="armor"){
+    var level=key==="weapon"?user.weapon:user.armor;
+    var cost=upgradeCost(level);
+    if(!user.isOwner&&user.gold<cost.gold){showToast("سکه کافی نداری.","error");return;}
+    if(!user.isOwner&&user.inventory.iron<cost.material){showToast("آهن کافی نداری. نیاز: "+faNumber(cost.material),"error");return;}
+    if(!user.isOwner){
+      user.gold-=cost.gold;
+      user.inventory.iron-=cost.material;
+    }
+    if(key==="weapon"){user.weapon+=1;}else{user.armor+=1;fullHeal(user);}
+    saveState();
+    render();
+    showToast((key==="weapon"?"سلاح":"زره")+" ارتقا یافت.");
+    return;
+  }
+
+  if(key!=="potion"&&key!=="bomb")return;
+  if(bagFree(user)<1){showToast("کوله پر است. جایی برای ساخته جدید نیست.","error");return;}
+  var craftPrice=craftCost(user,key);
+  if(!user.isOwner&&user.gold<craftPrice.gold){showToast("سکه کافی نداری.","error");return;}
+  if(!user.isOwner)user.gold-=craftPrice.gold;
+  addItem(user,key==="potion"?"potions":"bombs",1);
+  saveState();
+  render();
+  showToast((key==="potion"?"معجون":"بمب")+" ساخته شد.");
+}
+
+function gather(type){
+  var user=currentUser();
+  if(!user)return;
+  if(type!=="mine"&&type!=="herb")return;
+  if(bagFree(user)<1){showToast("کوله پر است. اول فضا خالی کن یا کوله را ارتقا بده.","error");return;}
+  if(user.energy<1){showToast("انرژی کافی نداری.","error");return;}
+  user.energy-=1;
+  user.energyAt=Date.now();
+  var amount=2+Math.floor(Math.random()*3);
+  var added=addItem(user,type==="mine"?"iron":"herb",amount);
+  saveState();
+  render();
+  showToast(faNumber(added)+(type==="mine"?" آهن":" گیاه")+" جمع کردی."+(added<amount?" بقیه در کوله جا نشد.":""));
+}
+
+/* صفحه کوله */
+function renderBag(user){
+  var capacity=bagCapacity(user);
+  var used=bagUsed(user);
+  var percent=Math.min(100,Math.round(used/capacity*100));
+  var maxed=user.bagLevel>=BAG_MAX_LEVEL;
+  var cost=bagCost(user.bagLevel);
+  var nextCapacity=Math.min(BAG_MAX,capacity+BAG_STEP);
+  var canGold=user.isOwner||user.gold>=cost.gold;
+  var canGem=user.isOwner||user.gems>=cost.gems;
+
+  return pageHead("کوله قهرمان",
+    "سطح کوله: "+faNumber(user.bagLevel)+" از "+faNumber(BAG_MAX_LEVEL)+" • هر سطح ۱۰ فضا اضافه می‌کند.",
+    '<span class="pill '+(used>=capacity?"warn":"")+'">'+(used>=capacity?"کوله پر است":"فضای خالی: "+faNumber(capacity-used))+'</span>')+
+  '<div class="bag-hero">'+
+    '<div class="bag-heading">'+
+      '<div class="bag-title"><div class="bag-icon">🎒</div><div><h3>ظرفیت کوله</h3><p>معجون، بمب، کریستال، آهن و گیاه فضای کوله را اشغال می‌کنند.</p></div></div>'+
+      '<div class="bag-count"><b>'+faNumber(used)+' / '+faNumber(capacity)+'</b><span>سقف نهایی '+faNumber(BAG_MAX)+'</span></div>'+
+    '</div>'+
+    '<div class="bag-meter '+(used>=capacity?"full":"")+'"><i style="width:'+percent+'%"></i></div>'+
+    '<div class="bag-meta"><span>'+faNumber(percent)+'٪ پر</span><span>پایه ۵۰ + '+faNumber(BAG_STEP)+' × سطح</span></div>'+
+    '<div class="bag-grid">'+
+      BAG_FIELDS.map(function(field){
+        return '<div class="bag-card"><i>'+BAG_ICONS[field]+'</i><b>'+faNumber(user.inventory[field])+'</b><span>'+BAG_LABELS[field]+'</span></div>';
+      }).join("")+
+    '</div>'+
+  '</div>'+
+  (maxed
+    ?'<div class="panel" style="margin-top:15px"><h3>کوله به بیشترین ظرفیت رسیده است ✓</h3><p>۵۰۰ فضا، سقف نهایی کوله در افسانه صد دروازه است.</p></div>'
+    :'<div class="upgrade-grid">'+
+      '<div class="upgrade-card"><h3>🪙 ارتقا با سکه</h3>'+
+        '<p>سطح '+faNumber(user.bagLevel)+' ← '+faNumber(user.bagLevel+1)+' • ظرفیت '+faNumber(capacity)+' ← '+faNumber(nextCapacity)+'</p>'+
+        '<div class="upgrade-price">'+faNumber(cost.gold)+' سکه</div>'+
+        '<button class="secondary gold" data-act="bag-upgrade" data-a="gold" '+(canGold?"":"disabled")+'>'+(canGold?"ارتقا با سکه":"سکه کافی نیست")+'</button>'+
+      '</div>'+
+      '<div class="upgrade-card"><h3>💠 ارتقا با جَم</h3>'+
+        '<p>سطح '+faNumber(user.bagLevel)+' ← '+faNumber(user.bagLevel+1)+' • ظرفیت '+faNumber(capacity)+' ← '+faNumber(nextCapacity)+'</p>'+
+        '<div class="upgrade-price gem">'+faNumber(cost.gems)+' جَم</div>'+
+        '<button class="secondary purple" data-act="bag-upgrade" data-a="gem" '+(canGem?"":"disabled")+'>'+(canGem?"ارتقا با جَم":"جَم کافی نیست")+'</button>'+
+      '</div>'+
+    '</div>')+
+  '<div class="rule-box" style="margin-top:14px">قیمت هر سطح نسبت به سطح قبل دو برابر می‌شود: سطح ۱ = ۵۰۰٬۰۰۰ سکه یا ۱۰۰ جَم، سطح ۲ = ۱٬۰۰۰٬۰۰۰ سکه یا ۲۰۰ جَم و به همین ترتیب تا سقف ۵۰۰ فضا.</div>';
+}
+
+function bagUpgrade(method){
+  var user=currentUser();
+  if(!user)return;
+  if(method!=="gold"&&method!=="gem")return;
+  if(user.bagLevel>=BAG_MAX_LEVEL){showToast("کوله به سقف ۵۰۰ فضا رسیده است.","error");return;}
+  var cost=bagCost(user.bagLevel);
+
+  if(method==="gold"){
+    if(!user.isOwner&&user.gold<cost.gold){showToast("سکه کافی نداری. نیاز: "+faNumber(cost.gold),"error");return;}
+    if(!user.isOwner)user.gold-=cost.gold;
+  }else{
+    if(!spendGems(user,cost.gems)){showToast("جَم کافی نداری. نیاز: "+faNumber(cost.gems),"error");return;}
+    addLedger(user.id,-cost.gems,"ارتقای کوله به سطح "+(user.bagLevel+1),"",user.isOwner?null:user.gems);
+  }
+
+  user.bagLevel+=1;
+  saveState();
+  render();
+  showToast("کوله به سطح "+faNumber(user.bagLevel)+" رسید. ظرفیت: "+faNumber(bagCapacity(user))+".");
+}
+
+function renderGemShop(user){
+  return pageHead("فروشگاه ویژه جَم","جَم فقط توسط حساب مالک به بازیکنان داده می‌شود.",
+    '<span class="pill">موجودی: '+(user.isOwner?"∞":faNumber(user.gems))+' 💠</span>')+
+  '<div class="exchange">'+
+    '<h3>تبدیل جَم به سکه</h3>'+
+    '<p>هر ۱ جَم دقیقاً به ۵٬۰۰۰ سکه تبدیل می‌شود. این تبدیل یک‌طرفه و برگشت‌ناپذیر است.</p>'+
+    '<div class="rule-box">بازیکنان با مأموریت، نبرد، سکه یا خرید فروشگاه جَم دریافت نمی‌کنند. تنها راه دریافت جَم، انتقال مستقیم از حساب مالک YS3615 است.</div>'+
+    '<button class="secondary purple" data-act="gem-to-gold" '+(!user.isOwner&&user.gems<1?"disabled":"")+'>💠 تبدیل ۱ جَم به ۵٬۰۰۰ سکه</button>'+
+  '</div>'+
+  '<div class="shop-grid">'+
+    GEM_ITEMS.map(function(item){
+      var owned=
+        (item.key==="fastTravel"&&user.perks.fastTravel)||
+        (item.key==="goldSkin"&&user.perks.goldSkin);
+      return '<article class="shop-item">'+
+        '<div class="shop-top"><div class="item-icon">'+item.icon+'</div><div class="price">'+faNumber(item.price)+' 💠</div></div>'+
+        '<h3>'+escapeHtml(item.name)+'</h3><p>'+escapeHtml(item.desc)+'</p>'+
+        '<button class="shop-btn" data-act="buy-gem" data-a="'+item.key+'" '+(owned?"disabled":"")+'>'+
+          (owned?"خریداری شده ✓":"خرید با جَم")+
+        '</button>'+
+      '</article>';
+    }).join("")+
+  '</div>';
+}
+
+function spendGems(user,amount){
+  if(user.isOwner)return true;
+  if(user.gems<amount)return false;
+  user.gems-=amount;
+  return true;
+}
+
+function gemToGold(){
+  var user=currentUser();
+  if(!user)return;
+  if(!spendGems(user,1)){showToast("برای این تبدیل حداقل ۱ جَم لازم داری.","error");return;}
+  user.gold+=GEM_TO_GOLD;
+  addLedger(user.id,-1,"تبدیل ۱ جَم به ۵٬۰۰۰ سکه","",user.isOwner?null:user.gems);
+  saveState();
+  render();
+  showToast("۱ جَم به ۵٬۰۰۰ سکه تبدیل شد.");
+}
+
+function buyGemItem(key){
+  var user=currentUser();
+  if(!user)return;
+  var item=GEM_ITEMS.find(function(entry){return entry.key===key;});
+  if(!item)return;
+
+  if(
+    (key==="fastTravel"&&user.perks.fastTravel)||
+    (key==="goldSkin"&&user.perks.goldSkin)
+  ){
+    showToast("این قابلیت قبلاً خریداری شده است.","error");
+    return;
+  }
+
+  if(key==="legendBox"&&bagFree(user)<25){
+    showToast("برای جعبه افسانه‌ای ۲۵ فضای خالی در کوله لازم است.","error");
+    return;
+  }
+
+  if(!spendGems(user,item.price)){
+    showToast("جَم کافی نداری. جَم فقط توسط مالک داده می‌شود.","error");
+    return;
+  }
+
+  if(key==="legendBox"){
+    user.gold+=25000;
+    addItem(user,"potions",10);
+    addItem(user,"crystals",15);
+  }else if(key==="reclass"){
+    user.inventory.reclass+=1;
+  }else if(key==="fastTravel"){
+    user.perks.fastTravel=true;
+  }else if(key==="armySlot"){
+    user.inventory.armySlots+=1;
+  }else if(key==="goldSkin"){
+    user.perks.goldSkin=true;
+  }else if(key==="energyCap"){
+    user.maxEnergy=Math.min(60,user.maxEnergy+3);
+    user.energy=user.maxEnergy;
+    user.energyAt=Date.now();
+  }
+
+  addLedger(user.id,-item.price,"خرید "+item.name,"",user.isOwner?null:user.gems);
+  saveState();
+  render();
+  showToast(item.name+" خریداری شد.");
+}
+
+function renderTransfer(user){
+  var otherUsers=state.users.filter(function(item){
+    return item.id!==user.id&&!item.isOwner;
+  });
+
+  return pageHead("انتقال انحصاری جَم","تنها مسیر افزایش موجودی جَم بازیکنان.",
+    '<span class="pill warn">فرستنده: YS3615 • موجودی ∞</span>')+
+  '<div class="form-panel">'+
+    '<div class="owner-banner"><b>دسترسی مالک فعال است.</b><br>'+
+      'نام کاربری بازیکن و تعداد جَم را وارد کن. موجودی مالک کم نمی‌شود و موجودی گیرنده به همان مقدار افزایش پیدا می‌کند.</div>'+
+    '<div class="field"><label>نام کاربری گیرنده</label><div class="input-wrap"><span class="input-icon">♙</span>'+
+      '<input id="transferUsername" type="text" placeholder="username"></div></div>'+
+    '<div class="field"><label>تعداد جَم</label><div class="input-wrap"><span class="input-icon">💠</span>'+
+      '<input id="transferAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="amount"></div></div>'+
+    '<button class="primary-btn" data-act="transfer-gems">انتقال جَم به بازیکن</button>'+
+    '<div class="rows">'+
+      (otherUsers.length
+        ?otherUsers.map(function(item){
+          return '<div class="row"><span>'+escapeHtml(item.username)+'</span><b>'+faNumber(item.gems)+' جَم</b></div>';
+        }).join("")
+        :'<div class="row"><span>هنوز بازیکنی روی این دستگاه ثبت‌نام نکرده است.</span><b>۰</b></div>')+
+    '</div>'+
+  '</div>';
+}
+
+function transferGems(){
+  var sender=currentUser();
+  if(!sender)return;
+
+  if(!sender.isOwner||sender.usernameKey!==usernameKey(OWNER_USERNAME)){
+    showToast("فقط حساب مالک YS3615 اجازه انتقال جَم دارد.","error");
+    return;
+  }
+
+  var receiverName=inputValue("transferUsername").trim();
+  var amount=Number(inputValue("transferAmount"));
+
+  if(!receiverName){showToast("نام کاربری گیرنده را وارد کن.","error");return;}
+  if(!Number.isSafeInteger(amount)||amount<1){
+    showToast("تعداد جَم باید یک عدد صحیح مثبت باشد.","error");
+    return;
+  }
+
+  var receiver=state.users.find(function(user){
+    return user.usernameKey===usernameKey(receiverName);
+  });
+
+  if(!receiver){showToast("بازیکنی با این نام کاربری پیدا نشد.","error");return;}
+  if(receiver.id===sender.id||receiver.isOwner){
+    showToast("امکان انتقال جَم به حساب مالک وجود ندارد.","error");
+    return;
+  }
+  if(!Number.isSafeInteger(receiver.gems+amount)){
+    showToast("این مقدار از سقف مجاز موجودی بیشتر است.","error");
+    return;
+  }
+
+  receiver.gems+=amount;
+  addLedger(sender.id,-amount,"ارسال جَم به بازیکن",receiver.username,null);
+  addLedger(receiver.id,amount,"دریافت جَم از مالک",sender.username,receiver.gems);
+  saveState();
+  render();
+  showToast(faNumber(amount)+" جَم به "+receiver.username+" منتقل شد.");
+}
+
+function renderHistory(user){
+  var records=state.ledger.filter(function(record){
+    return record.userId===user.id;
+  }).slice(0,50);
+
+  return pageHead("تاریخچه تراکنش‌ها","پنجاه تراکنش اخیر جَم.",
+    '<span class="pill">'+faNumber(records.length)+' رکورد</span>')+
+  (records.length
+    ?'<div class="history">'+
+      records.map(function(record){
+        var positive=Number(record.change)>0;
+        var zero=Number(record.change)===0;
+        return '<div class="history-row">'+
+          '<div class="history-main">'+
+            '<div class="history-icon">'+(positive?"↓":zero?"•":"↑")+'</div>'+
+            '<div><b>'+escapeHtml(record.reason)+'</b>'+
+              '<span>'+(record.counterpart?"طرف مقابل: "+escapeHtml(record.counterpart):"تراکنش داخلی")+'</span></div>'+
+          '</div>'+
+          '<div class="history-side">'+
+            '<b class="'+(positive?"positive":zero?"":"negative")+'">'+(positive?"+":"")+faNumber(record.change)+' GEM</b>'+
+            '<span>'+faDate(record.at)+'</span>'+
+          '</div>'+
+        '</div>';
+      }).join("")+
+    '</div>'
+    :'<div class="empty"><b>هنوز تراکنشی ثبت نشده است</b>انتقال مالک، خرج کردن یا تبدیل جَم اینجا نمایش داده می‌شود.</div>'
+  );
+}
+
+function renderProfile(user){
+  var cls=CLASSES[user.classId];
+  var tgUser=null;
+
+  try{
+    if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)tgUser=tg.initDataUnsafe.user;
+  }catch(error){}
+
+  return pageHead("حساب کاربری","اطلاعات حساب و کنترل نسخه آزمایشی.",
+    '<span class="pill '+(user.isOwner?"warn":"")+'">'+(user.isOwner?"مالک":"بازیکن")+'</span>')+
+  '<div class="two-col">'+
+    '<div class="panel"><h3>مشخصات</h3><div class="rows">'+
+      infoRow("نام کاربری",escapeHtml(user.username))+
+      infoRow("نوع حساب",user.isOwner?"مالک ویژه":"بازیکن عادی")+
+      infoRow("کلاس",escapeHtml(cls.icon+" "+cls.name))+
+      infoRow("سطح",faNumber(user.level))+
+      infoRow("جَم",user.isOwner?"∞":faNumber(user.gems))+
+      infoRow("سطح کوله",faNumber(user.bagLevel)+" / "+faNumber(BAG_MAX_LEVEL))+
+      infoRow("ظرفیت کوله",faNumber(bagUsed(user))+" / "+faNumber(bagCapacity(user)))+
+      infoRow("تاریخ ساخت",faDate(user.createdAt))+
+      infoRow("اجرا در تلگرام",tgUser?"بله ✓":"خیر (مرورگر)")+
+    '</div></div>'+
+    '<div class="panel"><h3>کنترل حساب</h3>'+
+      '<p>خروج فقط نشست فعلی را می‌بندد. بازنشانی، تمام حساب‌های ذخیره‌شده در این دستگاه را حذف می‌کند.</p>'+
+      '<div class="rows">'+
+        '<button class="secondary" data-act="logout">خروج از حساب</button>'+
+        '<button class="danger" data-act="reset">'+(resetArmed?"برای تأیید دوباره بزن":"بازنشانی کامل نسخه آزمایشی")+'</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="warning" style="margin-top:14px">'+
+    '<b>قانون قطعی اقتصاد:</b> هیچ مأموریت، نبرد یا تبدیل سکه‌ای جَم تولید نمی‌کند. فقط حساب مالک می‌تواند موجودی جَم بازیکنان را افزایش دهد.'+
+  '</div>';
+}
+
+function goTo(page){
+  var user=currentUser();
+  if(!user)return;
+
+  if(user.battle){
+    showToast("اول نبرد را تمام کن یا عقب‌نشینی کن.","error");
+    return;
+  }
+
+  if(page==="transfer"&&!user.isOwner){
+    showToast("انتقال جَم فقط برای حساب مالک فعال است.","error");
+    return;
+  }
+
+  currentPage=page||"home";
+  overlay=null;
+  resetArmed=false;
+  render();
+
+  try{
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(error){}
+}
+
+function setOverlay(name){
+  var user=currentUser();
+  if(!user||user.battle)return;
+  overlay=name;
+  resetArmed=false;
+  render();
+}
+
+document.addEventListener("click",function(event){
+  var target=event.target;
+  if(!target||typeof target.closest!=="function")return;
+
+  var button=target.closest("[data-act]");
+  if(!button||button.disabled)return;
+
+  event.preventDefault();
+
+  try{
+    var action=button.getAttribute("data-act");
+    var value=button.getAttribute("data-a");
+
+    if(action==="reload"){location.reload();return;}
+
+    if(action==="auth-mode"){
+      authMode=value==="register"?"register":"login";
+      resetArmed=false;
+      render();
+      return;
+    }
+
+    if(action==="register"){register();return;}
+
+    if(action==="login"){
+      login(inputValue("authUsername"),inputValue("authPassword"),false);
+      return;
+    }
+
+    if(action==="owner-login"){
+      login(inputValue("ownerUsername"),inputValue("ownerPassword"),true);
+      return;
+    }
+
+    if(action==="reset"){resetGame();return;}
+    if(action==="logout"){logout();return;}
+    if(action==="go"){goTo(value);return;}
+    if(action==="overlay"){setOverlay(value);return;}
+    if(action==="rest"){rest();return;}
+    if(action==="daily"){claimDaily();return;}
+    if(action==="buy-coin"){buyCoinItem(value);return;}
+    if(action==="enter-region"){enterRegion(Number(value));return;}
+    if(action==="battle"){battleAction(value);return;}
+    if(action==="gate-trial"){gateTrial();return;}
+    if(action==="evolve"){evolve();return;}
+    if(action==="arena"){enterArena();return;}
+    if(action==="craft"){craft(value);return;}
+    if(action==="gather"){gather(value);return;}
+    if(action==="bag-upgrade"){bagUpgrade(value);return;}
+    if(action==="gem-to-gold"){gemToGold();return;}
+    if(action==="buy-gem"){buyGemItem(value);return;}
+    if(action==="transfer-gems"){transferGems();return;}
+  }catch(error){
+    console.error(error);
+
+    try{
+      saveState();
+    }catch(saveError){}
+
+    render();
+    showToast("ذخیره بازی سالم ماند.","error");
+  }
+});
+
+document.addEventListener("keydown",function(event){
+  if(event.key!=="Enter")return;
+  var target=event.target;
+  if(!target||target.tagName!=="INPUT")return;
+
+  var map={
+    authUsername:authMode==="login"?"login":"register",
+    authPassword:authMode==="login"?"login":"register",
+    authPasswordRepeat:"register",
+    ownerUsername:"owner-login",
+    ownerPassword:"owner-login",
+    transferUsername:"transfer-gems",
+    transferAmount:"transfer-gems"
+  };
+
+  var act=map[target.id];
+  if(!act)return;
+
+  var button=document.querySelector('[data-act="'+act+'"]');
+  if(button){
+    event.preventDefault();
+    button.click();
+  }
+});
+
+window.addEventListener("error",function(event){
+  console.error("Game error:",event.message);
+});
+
+window.addEventListener("unhandledrejection",function(event){
+  console.error("Promise error:",event.reason);
+});
+
+function isTyping(){
+  var active=document.activeElement;
+  if(!active)return false;
+  var tag=active.tagName;
+  return tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA";
+}
+
+(function boot(){
+  tgInit();
+
+  state=loadState();
+  render();
+
+  setInterval(function(){
+    try{
+      var user=currentUser();
+      if(user&&user.energy<user.maxEnergy&&!isTyping()){
+        tickUser(user);
+        saveState();
+        render();
+      }
+    }catch(error){
+      console.error(error);
+    }
+  },10000);
+})();
+
+setTimeout(function(){
+  if(!window.__ready){
+    var crash=document.getElementById("crash");
+    if(crash)crash.style.display="grid";
+  }
+},2500);
+</script>
+</body>
+</html>
